@@ -510,6 +510,11 @@ $('offStart').onclick = async () => {
   } catch (e) { $('offInfo').textContent = 'Download failed: ' + e.message; }
 };
 
+/* ---------- options row: hide / show (remembered) ---------- */
+function setOpts(show) { $('opts').hidden = !show; $('optsBtn').textContent = show ? '▲' : '⚙'; localStorage.setItem('opts', show ? '1' : '0'); }
+$('optsBtn').onclick = () => setOpts($('opts').hidden);
+setOpts(localStorage.getItem('opts') !== '0');
+
 /* ---------- boot ---------- */
 S.lang = localStorage.getItem('lang') || (/^th/i.test(navigator.language || '') ? 'th' : 'en');
 applyLang();
