@@ -1,0 +1,39 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#fff;overflow:hidden}
+#map{position:absolute;inset:0}
+button{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:#1f6feb;color:#fff;cursor:pointer}
+button:disabled{background:#3a4559;color:#8b95a7}
+#top{position:absolute;top:env(safe-area-inset-top,0);left:0;right:0;padding:8px;z-index:5}
+#searchRow{display:flex;gap:6px}
+#q{flex:1;padding:12px;border-radius:10px;border:0;font-size:16px}
+#modeBtn{min-width:70px;background:#0b1220cc}
+#results{background:#fff;color:#111;border-radius:10px;margin-top:4px;max-height:40vh;overflow:auto}
+#results div{padding:10px 12px;border-bottom:1px solid #eee;cursor:pointer;font-size:14px}
+#opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px;font-size:13px;background:#0b1220b3;padding:6px 8px;border-radius:10px}
+#opts button{padding:4px 10px}
+#banner{position:absolute;top:calc(env(safe-area-inset-top,0) + 118px);left:8px;right:8px;z-index:6;display:flex;gap:12px;align-items:center;background:#0f5132;border-radius:14px;padding:10px 14px;box-shadow:0 4px 16px #0008}
+#arrow{width:64px;height:64px;flex:none;display:flex;align-items:center;justify-content:center}
+#arrow svg{width:56px;height:56px;transition:transform .25s}
+#bDist{font-size:30px;font-weight:700;line-height:1}
+#bInstr{font-size:17px;margin-top:2px}
+#bThen{font-size:13px;opacity:.8;margin-top:2px}
+#inset{position:absolute;right:8px;top:calc(env(safe-area-inset-top,0) + 215px);width:150px;height:150px;border:3px solid #fff;border-radius:14px;overflow:hidden;z-index:6;box-shadow:0 4px 16px #0009}
+#insetMap{position:absolute;inset:0}
+#insetCar{position:absolute;left:50%;top:50%;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:18px solid #1f6feb;transform:translate(-50%,-50%);filter:drop-shadow(0 0 2px #fff)}
+#insetLabel{position:absolute;left:0;right:0;bottom:0;background:#000a;font-size:11px;padding:2px 6px;text-align:center}
+#bottom{position:absolute;left:0;right:0;bottom:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0));background:linear-gradient(transparent,#0b1220e6 30%);z-index:5}
+#info{font-size:15px;margin-bottom:8px;text-align:center}
+#btns,#simBar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:4px}
+#btns button,#simBar button{padding:8px 12px;font-size:14px}
+#simBar button{background:#6e40c9}
+#stopBtn{background:#d1242f}
+#offPanel{position:absolute;left:12px;right:12px;top:30%;background:#161e2e;border-radius:14px;padding:16px;z-index:9;box-shadow:0 8px 30px #000a}
+#offPanel h3{margin:0 0 6px}
+#offPanel select{width:100%;padding:10px;border-radius:8px;margin:8px 0}
+#offBar{height:8px;background:#2a3446;border-radius:4px;overflow:hidden;margin:8px 0}
+#offFill{height:100%;width:0;background:#2da44e}
+#offBtns{display:flex;gap:6px}
+#toast{position:absolute;left:50%;transform:translateX(-50%);bottom:130px;background:#000d;padding:8px 14px;border-radius:20px;z-index:10;font-size:14px;max-width:90%}
+.dest{width:22px;height:22px;border-radius:50%;background:#d1242f;border:3px solid #fff}
+.car{width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:30px solid #1f6feb;filter:drop-shadow(0 0 3px #fff)}

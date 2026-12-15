@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+<title>Thai Road GPS</title>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="top">
+  <div id="searchRow">
+    <input id="q" type="search" data-ph="search" placeholder="Search place (Thailand)..." autocomplete="off">
+    <button id="modeBtn">Car</button>
+  </div>
+  <div id="results" hidden></div>
+  <div id="opts">
+    <label><input type="checkbox" id="noToll"> <span data-i="noToll">Avoid tolls</span></label>
+    <label><input type="checkbox" id="noHw"> <span data-i="noHw">Avoid highways</span></label>
+    <label><input type="checkbox" id="voice" checked> <span data-i="voice">Voice</span></label>
+    <button id="langBtn">EN</button>
+  </div>
+</div>
+
+<div id="banner" hidden>
+  <div id="arrow"></div>
+  <div id="bText">
+    <div id="bDist"></div>
+    <div id="bInstr"></div>
+    <div id="bThen"></div>
+  </div>
+</div>
+
+<div id="inset" hidden><div id="insetMap"></div><div id="insetCar"></div><div id="insetLabel"></div></div>
+
+<div id="bottom">
+  <div id="info" data-i="hint">Tap the map or search to pick a destination</div>
+  <div id="btns">
+    <button id="goBtn" data-i="go" disabled>Go</button>
+    <button id="simBtn" data-i="sim" disabled>Simulate</button>
+    <button id="stopBtn" data-i="stop" hidden>Stop</button>
+    <button id="recBtn" data-i="recenter" hidden>Recenter</button>
+    <button id="gmapBtn" data-i="gmap" disabled>Traffic in Google Maps</button>
+    <button id="lastBtn" data-i="last">Last route</button>
+    <button id="offBtn" data-i="offline">Offline maps</button>
+  </div>
+  <div id="simBar" hidden>
+    <button id="pauseBtn" data-i="pause">Pause</button>
+    <button id="spdBtn">1x</button>
+    <button id="skipBtn" data-i="skip">Next turn</button>
+    <button id="offRouteBtn" data-i="offroute">Go off route</button>
+  </div>
+</div>
+
+<div id="offPanel" hidden>
+  <h3 data-i="offTitle">Offline maps</h3>
+  <p id="offInfo"></p>
+  <select id="offRadius">
+    <option value="10" data-i="r10">10 km around me</option>
+    <option value="25" data-i="r25" selected>25 km around me</option>
+    <option value="50" data-i="r50">50 km around me</option>
+  </select>
+  <div id="offBar"><div id="offFill"></div></div>
+  <div id="offBtns">
+    <button id="offStart" data-i="download">Download</button>
+    <button id="offClear" data-i="deleteAll">Delete all</button>
+    <button id="offClose" data-i="close">Close</button>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+
+<script src="lib/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
