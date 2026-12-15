@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="lib/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
@@ -20,6 +23,7 @@
     <button id="optsBtn" title="Options">⚙</button>
   </div>
   <div id="results" hidden></div>
+  <div id="pts"></div>
   <div id="opts">
     <label><input type="checkbox" id="noToll"> <span data-i="noToll">Avoid tolls</span></label>
     <label><input type="checkbox" id="noHw"> <span data-i="noHw">Avoid highways</span></label>
@@ -50,6 +54,7 @@
     <button id="gmapBtn" data-i="gmap" disabled>Traffic in Google Maps</button>
     <button id="lastBtn" data-i="last">Last route</button>
     <button id="offBtn" data-i="offline">Offline maps</button>
+    <button id="fsBtn" data-i="fs">⛶ Full screen</button>
   </div>
   <div id="simBar" hidden>
     <button id="pauseBtn" data-i="pause">Pause</button>

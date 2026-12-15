@@ -16,13 +16,23 @@ button:disabled{background:#3a4559;color:#8b95a7}
 #opts button{padding:4px 10px}
 #banner{position:absolute;top:calc(env(safe-area-inset-top,0) + 6px);left:8px;right:auto;width:min(56vw,260px);z-index:6;display:flex;gap:8px;align-items:center;background:#0f5132;border-radius:10px;padding:5px 10px;box-shadow:0 3px 10px #0008}
 #arrow{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center}
-#arrow svg{width:36px;height:36px;transition:transform .25s}
+#arrow svg{width:36px;height:36px}
+.arot{display:flex;transition:transform .25s}
+.nudge{animation:nudge .9s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(4px)}50%{transform:translateY(-5px)}}
+.aarrow{width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:24px solid #fff;filter:drop-shadow(0 0 3px #1f6feb) drop-shadow(0 0 2px #1f6feb);opacity:0}
+@media (prefers-reduced-motion:reduce){.nudge{animation:none}}
 #bText{min-width:0;flex:1}
 #bDist{font-size:20px;font-weight:700;line-height:1.1}
 #bInstr{font-size:13px;line-height:1.2;margin-top:1px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 #bThen{font-size:11px;opacity:.8;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #inset{position:absolute;right:8px;top:calc(env(safe-area-inset-top,0) + 6px);width:min(36vw,165px);height:min(24vh,210px);border:2px solid #fff;border-radius:12px;overflow:hidden;z-index:6;box-shadow:0 4px 16px #0009;transition:width .25s,height .25s}
-#inset.big{left:8px;width:auto;top:calc(env(safe-area-inset-top,0) + 90px);height:min(44vh,380px)}
+#inset.big{position:fixed;left:0;right:0;top:0;bottom:0;width:auto;height:auto;border:0;border-radius:0;z-index:20}
+#inset.big #insetDist{font-size:30px;padding:calc(env(safe-area-inset-top,0) + 6px) 12px 6px}
+#inset.big #insetLabel{font-size:17px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0));max-height:30%}
+#inset.big #insetHint,#inset.big #insetClose{top:calc(env(safe-area-inset-top,0) + 8px);width:40px;height:40px;line-height:40px;font-size:22px;padding:0;border-radius:50%}
+#inset.big #insetHint{right:56px}
+#inset.big #insetClose{right:8px}
 #insetMap{position:absolute;inset:0}
 #insetDist{position:absolute;left:0;right:0;top:0;background:#0f5132e6;font-size:16px;font-weight:700;padding:2px 8px;z-index:2}
 #insetLabel{position:absolute;left:0;right:0;bottom:0;background:#000b;font-size:11px;line-height:1.2;padding:3px 6px;z-index:2;max-height:35%;overflow:hidden}
@@ -43,5 +53,12 @@ button:disabled{background:#3a4559;color:#8b95a7}
 #offFill{height:100%;width:0;background:#2da44e}
 #offBtns{display:flex;gap:6px}
 #toast{position:absolute;left:50%;transform:translateX(-50%);bottom:130px;background:#000d;padding:8px 14px;border-radius:20px;z-index:10;font-size:14px;max-width:90%}
-.dest{width:22px;height:22px;border-radius:50%;background:#d1242f;border:3px solid #fff}
+.dest{width:26px;height:26px;border-radius:50%;background:#d1242f;border:3px solid #fff;color:#fff;font:700 13px/20px system-ui,sans-serif;text-align:center;box-shadow:0 2px 6px #0007}
+#pts{display:flex;gap:4px;margin-top:6px}
+.chip{flex:1;min-width:0;display:flex;align-items:center;gap:4px;padding:5px 6px;font-size:12px;background:#0b1220cc;border:2px solid transparent;border-radius:10px;white-space:nowrap;overflow:hidden}
+.chip.on{border-color:#fff}
+.chip i{flex:none;width:18px;height:18px;border-radius:50%;font-style:normal;text-align:center;line-height:18px;font-size:11px;font-weight:700}
+.chip span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.chip:not(.set) span{opacity:.65}
+.chip u{text-decoration:none;opacity:.85;padding:0 2px}
 .car{width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:30px solid #1f6feb;filter:drop-shadow(0 0 3px #fff)}

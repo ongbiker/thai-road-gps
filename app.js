@@ -60,17 +60,17 @@ function slice(route, d0, d1) {
 }
 
 /* ---------- text (EN / TH) ---------- */
-const DIR_EN = { depart: 'Head out', straight: 'Continue straight', 'slight-right': 'Bear right', right: 'Turn right', 'sharp-right': 'Sharp right', uturn: 'Make a U-turn', 'sharp-left': 'Sharp left', left: 'Turn left', 'slight-left': 'Bear left', roundabout: 'Take the roundabout', arrive: 'You have arrived' };
-const DIR_TH = { depart: 'เริ่มเดินทาง', straight: 'ตรงไป', 'slight-right': 'เฉียงขวา', right: 'เลี้ยวขวา', 'sharp-right': 'เลี้ยวขวาหักศอก', uturn: 'ยูเทิร์น', 'sharp-left': 'เลี้ยวซ้ายหักศอก', left: 'เลี้ยวซ้าย', 'slight-left': 'เฉียงซ้าย', roundabout: 'เข้าวงเวียน', arrive: 'ถึงที่หมายแล้ว' };
-const ANGLE = { depart: 0, straight: 0, 'slight-right': 45, right: 90, 'sharp-right': 135, uturn: 180, 'sharp-left': -135, left: -90, 'slight-left': -45, roundabout: 0, arrive: 0 };
+const DIR_EN = { via: 'Stop reached', depart: 'Head out', straight: 'Continue straight', 'slight-right': 'Bear right', right: 'Turn right', 'sharp-right': 'Sharp right', uturn: 'Make a U-turn', 'sharp-left': 'Sharp left', left: 'Turn left', 'slight-left': 'Bear left', roundabout: 'Take the roundabout', arrive: 'You have arrived' };
+const DIR_TH = { via: 'ถึงจุดแวะแล้ว', depart: 'เริ่มเดินทาง', straight: 'ตรงไป', 'slight-right': 'เฉียงขวา', right: 'เลี้ยวขวา', 'sharp-right': 'เลี้ยวขวาหักศอก', uturn: 'ยูเทิร์น', 'sharp-left': 'เลี้ยวซ้ายหักศอก', left: 'เลี้ยวซ้าย', 'slight-left': 'เฉียงซ้าย', roundabout: 'เข้าวงเวียน', arrive: 'ถึงที่หมายแล้ว' };
+const ANGLE = { via: 0, depart: 0, straight: 0, 'slight-right': 45, right: 90, 'sharp-right': 135, uturn: 180, 'sharp-left': -135, left: -90, 'slight-left': -45, roundabout: 0, arrive: 0 };
 function fmtDist(m) {
   if (m >= 1000) return (m / 1000).toFixed(m >= 10000 ? 0 : 1) + ' km';
   return (m >= 100 ? Math.round(m / 10) * 10 : Math.round(m / 5) * 5) + ' m';
 }
 /* UI strings (screen language follows the EN/TH button) */
 const I18N = {
-  en: { viewroad: 'View: Road', viewwide: 'View: Wide', viewtop: 'View: Top', keepOn: 'Keep screen on', gmap: 'Traffic in Google Maps', search: 'Search place (Thailand)...', noToll: 'Avoid tolls', noHw: 'Avoid highways', voice: 'Voice', hint: 'Tap the map or search to pick a destination', go: 'Go', sim: 'Simulate', stop: 'Stop', recenter: 'Recenter', last: 'Last route', offline: 'Offline maps', pause: 'Pause', resume: 'Resume', skip: 'Next turn', offroute: 'Go off route', offTitle: 'Offline maps', r10: '10 km around me', r25: '25 km around me', r50: '50 km around me', download: 'Download', deleteAll: 'Delete all', close: 'Close', car: 'Car', moto: 'Moto', finding: 'Finding route...', then: 'Then ', left: 'left', min: 'min', rerouting: 'Rerouting...', noSaved: 'No saved route', searchFail: 'Search unavailable', routeFail: 'Could not get a route (offline or API busy)', pin: 'Dropped pin', selected: 'selected', saved: 'Saved route', drift: 'Drifting off route...' },
-  th: { viewroad: 'มุมมอง: ถนน', viewwide: 'มุมมอง: กว้าง', viewtop: 'มุมมอง: จากบน', keepOn: 'เปิดหน้าจอค้างไว้', gmap: 'ดูการจราจรใน Google Maps', search: 'ค้นหาสถานที่ (ประเทศไทย)...', noToll: 'เลี่ยงทางด่วน/ค่าผ่านทาง', noHw: 'เลี่ยงทางหลวง', voice: 'เสียงนำทาง', hint: 'แตะแผนที่หรือค้นหาเพื่อเลือกปลายทาง', go: 'เริ่ม', sim: 'จำลอง', stop: 'หยุด', recenter: 'กลับตำแหน่งฉัน', last: 'เส้นทางล่าสุด', offline: 'แผนที่ออฟไลน์', pause: 'หยุดชั่วคราว', resume: 'เล่นต่อ', skip: 'ทางแยกถัดไป', offroute: 'ออกนอกเส้นทาง', offTitle: 'แผนที่ออฟไลน์', r10: 'รอบตัว 10 กม.', r25: 'รอบตัว 25 กม.', r50: 'รอบตัว 50 กม.', download: 'ดาวน์โหลด', deleteAll: 'ลบทั้งหมด', close: 'ปิด', car: 'รถยนต์', moto: 'มอเตอร์ไซค์', finding: 'กำลังหาเส้นทาง...', then: 'จากนั้น ', left: 'เหลือ', min: 'นาที', rerouting: 'กำลังคำนวณเส้นทางใหม่...', noSaved: 'ไม่มีเส้นทางที่บันทึกไว้', searchFail: 'ค้นหาไม่ได้', routeFail: 'หาเส้นทางไม่ได้ (ออฟไลน์หรือเซิร์ฟเวอร์ไม่ว่าง)', pin: 'ปักหมุด', selected: 'ถูกเลือกแล้ว', saved: 'เส้นทางที่บันทึก', drift: 'กำลังออกนอกเส้นทาง...' }
+  en: { fs: '⛶ Full screen', fsHint: 'Full screen: on iPhone tap Share, then Add to Home Screen, and open the app from your home screen.', myloc: 'My location', ptStart: 'Start', ptDest: 'Destination', ptStop: 'Stop', needStart: 'Pick a start point A (or allow GPS) first', startSet: 'Start set. Now pick the destination.', tapMap: 'Tap the map or search to set point', viewroad: 'View: Road', viewwide: 'View: Wide', viewtop: 'View: Top', keepOn: 'Keep screen on', gmap: 'Traffic in Google Maps', search: 'Search place (Thailand)...', noToll: 'Avoid tolls', noHw: 'Avoid highways', voice: 'Voice', hint: 'Tap the map or search to pick a destination', go: 'Go', sim: 'Simulate', stop: 'Stop', recenter: 'Recenter', last: 'Last route', offline: 'Offline maps', pause: 'Pause', resume: 'Resume', skip: 'Next turn', offroute: 'Go off route', offTitle: 'Offline maps', r10: '10 km around me', r25: '25 km around me', r50: '50 km around me', download: 'Download', deleteAll: 'Delete all', close: 'Close', car: 'Car', moto: 'Moto', finding: 'Finding route...', then: 'Then ', left: 'left', min: 'min', rerouting: 'Rerouting...', noSaved: 'No saved route', searchFail: 'Search unavailable', routeFail: 'Could not get a route (offline or API busy)', pin: 'Dropped pin', selected: 'selected', saved: 'Saved route', drift: 'Drifting off route...' },
+  th: { fs: '⛶ เต็มจอ', fsHint: 'เต็มจอ: บน iPhone แตะปุ่มแชร์ แล้วเลือก เพิ่มไปยังหน้าจอโฮม จากนั้นเปิดแอปจากหน้าจอโฮม', myloc: 'ตำแหน่งฉัน', ptStart: 'ต้นทาง', ptDest: 'ปลายทาง', ptStop: 'จุดแวะ', needStart: 'เลือกจุดเริ่มต้น A (หรืออนุญาต GPS) ก่อน', startSet: 'ตั้งต้นทางแล้ว เลือกปลายทาง', tapMap: 'แตะแผนที่หรือค้นหาเพื่อตั้งจุด', viewroad: 'มุมมอง: ถนน', viewwide: 'มุมมอง: กว้าง', viewtop: 'มุมมอง: จากบน', keepOn: 'เปิดหน้าจอค้างไว้', gmap: 'ดูการจราจรใน Google Maps', search: 'ค้นหาสถานที่ (ประเทศไทย)...', noToll: 'เลี่ยงทางด่วน/ค่าผ่านทาง', noHw: 'เลี่ยงทางหลวง', voice: 'เสียงนำทาง', hint: 'แตะแผนที่หรือค้นหาเพื่อเลือกปลายทาง', go: 'เริ่ม', sim: 'จำลอง', stop: 'หยุด', recenter: 'กลับตำแหน่งฉัน', last: 'เส้นทางล่าสุด', offline: 'แผนที่ออฟไลน์', pause: 'หยุดชั่วคราว', resume: 'เล่นต่อ', skip: 'ทางแยกถัดไป', offroute: 'ออกนอกเส้นทาง', offTitle: 'แผนที่ออฟไลน์', r10: 'รอบตัว 10 กม.', r25: 'รอบตัว 25 กม.', r50: 'รอบตัว 50 กม.', download: 'ดาวน์โหลด', deleteAll: 'ลบทั้งหมด', close: 'ปิด', car: 'รถยนต์', moto: 'มอเตอร์ไซค์', finding: 'กำลังหาเส้นทาง...', then: 'จากนั้น ', left: 'เหลือ', min: 'นาที', rerouting: 'กำลังคำนวณเส้นทางใหม่...', noSaved: 'ไม่มีเส้นทางที่บันทึกไว้', searchFail: 'ค้นหาไม่ได้', routeFail: 'หาเส้นทางไม่ได้ (ออฟไลน์หรือเซิร์ฟเวอร์ไม่ว่าง)', pin: 'ปักหมุด', selected: 'ถูกเลือกแล้ว', saved: 'เส้นทางที่บันทึก', drift: 'กำลังออกนอกเส้นทาง...' }
 };
 function T(k) { return (I18N[S.lang] || I18N.en)[k] || I18N.en[k] || k; }
 function applyLang() {
@@ -78,6 +78,7 @@ function applyLang() {
   document.querySelectorAll('[data-i]').forEach(e => { e.textContent = T(e.dataset.i); });
   document.querySelectorAll('[data-ph]').forEach(e => { e.placeholder = T(e.dataset.ph); });
   $('modeBtn').textContent = T(S.mode === 'car' ? 'car' : 'moto');
+  if (S.pts) renderChips();
   $('viewBtn').textContent = T('view' + S.view);
   $('langBtn').textContent = S.lang === 'th' ? 'ไทย' : 'EN';
   if (S.sim) $('pauseBtn').textContent = T(S.sim.paused ? 'resume' : 'pause');
@@ -108,7 +109,7 @@ function nameText(st, voice) {
 function stepText(st, voice) {
   const th = S.lang === 'th', base = (th ? DIR_TH : DIR_EN)[st.dir] || '';
   const nm = nameText(st, voice), name = nm ? (th ? ' ไป ' : ' onto ') + nm : '';
-  return st.dir === 'arrive' || st.dir === 'straight' && !st.name ? base : base + name;
+  return st.dir === 'arrive' || st.dir === 'via' || st.dir === 'straight' && !st.name ? base : base + name;
 }
 function speakPhrase(st, dist) {
   const th = S.lang === 'th';
@@ -119,7 +120,7 @@ function speakPhrase(st, dist) {
 /* ---------- map ---------- */
 const map = new maplibregl.Map({ container: 'map', style: STYLE, center: BANGKOK, zoom: 11, attributionControl: { compact: true }, maxPitch: 80 });
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
-let carMarker, destMarker;
+let carMarker;
 map.on('load', () => {
   map.addSource('route', { type: 'geojson', data: empty() });
   map.addLayer({ id: 'route-case', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': 11 } });
@@ -141,29 +142,42 @@ async function fetchJSON(url, ms = 12000) {
 }
 const VT = { 1: 'depart', 2: 'depart', 3: 'depart', 4: 'arrive', 5: 'arrive', 6: 'arrive', 7: 'straight', 8: 'straight', 9: 'slight-right', 10: 'right', 11: 'sharp-right', 12: 'uturn', 13: 'uturn', 14: 'sharp-left', 15: 'left', 16: 'slight-left', 17: 'straight', 18: 'slight-right', 19: 'slight-left', 20: 'slight-right', 21: 'slight-left', 22: 'straight', 23: 'slight-right', 24: 'slight-left', 25: 'straight', 26: 'roundabout', 27: 'straight' };
 
-async function routeValhalla(from, to) {
+async function routeValhalla(pts) {
   const hw = $('noHw').checked ? 0 : 0.5, tl = $('noToll').checked ? 0 : 0.5;
   const costing = S.mode === 'moto' ? 'motorcycle' : 'auto';
   const body = {
-    locations: [{ lat: from[1], lon: from[0] }, { lat: to[1], lon: to[0] }], costing,
+    locations: pts.map(p => ({ lat: p[1], lon: p[0] })), costing,
     costing_options: { [costing]: { use_highways: hw, use_tolls: tl } },
     directions_options: { units: 'kilometers', language: 'en-US' }
   };
   const j = await fetchJSON('https://valhalla1.openstreetmap.de/route?json=' + encodeURIComponent(JSON.stringify(body)));
-  const leg = j.trip.legs[0], coords = decodePoly(leg.shape, 6);
-  return build(coords, leg.maneuvers.map(m => ({ idx: m.begin_shape_index, dir: VT[m.type] || 'straight', name: (m.street_names || [])[0] || '', len: m.length * 1000, vt: m.type })), j.trip.summary.time, 'Valhalla');
+  const legs = j.trip.legs; let coords = []; const steps = [];
+  legs.forEach((leg, li) => {
+    const c = decodePoly(leg.shape, 6), base = coords.length ? coords.length - 1 : 0;
+    coords = coords.concat(li ? c.slice(1) : c); // legs share their joining point
+    leg.maneuvers.forEach(m => {
+      let dir = VT[m.type] || 'straight';
+      if (dir === 'depart' && li > 0) return;
+      if (dir === 'arrive' && li < legs.length - 1) dir = 'via'; // reached an intermediate stop
+      steps.push({ idx: base + m.begin_shape_index, dir, name: (m.street_names || [])[0] || '' });
+    });
+  });
+  return build(coords, steps, j.trip.summary.time, 'Valhalla');
 }
-async function routeOSRM(from, to) {
-  const j = await fetchJSON(`https://router.project-osrm.org/route/v1/driving/${from[0]},${from[1]};${to[0]},${to[1]}?overview=full&geometries=geojson&steps=true`);
+async function routeOSRM(pts) {
+  const j = await fetchJSON(`https://router.project-osrm.org/route/v1/driving/${pts.map(p => p[0] + ',' + p[1]).join(';')}?overview=full&geometries=geojson&steps=true`);
   const r = j.routes[0], coords = r.geometry.coordinates, steps = [];
   let acc = 0;
-  for (const st of r.legs[0].steps) {
-    const m = st.maneuver; let dir = 'straight';
-    if (m.type === 'depart') dir = 'depart'; else if (m.type === 'arrive') dir = 'arrive';
-    else if (m.type === 'roundabout' || m.type === 'rotary') dir = 'roundabout';
-    else if (m.modifier) dir = ({ 'straight': 'straight', 'slight right': 'slight-right', 'right': 'right', 'sharp right': 'sharp-right', 'uturn': 'uturn', 'sharp left': 'sharp-left', 'left': 'left', 'slight left': 'slight-left' })[m.modifier] || 'straight';
-    steps.push({ at: acc, dir, name: st.name || '' }); acc += st.distance;
-  }
+  r.legs.forEach((leg, li) => {
+    for (const st of leg.steps) {
+      const m = st.maneuver; let dir = 'straight';
+      if (m.type === 'depart') { if (li > 0) { acc += st.distance; continue; } dir = 'depart'; }
+      else if (m.type === 'arrive') dir = li < r.legs.length - 1 ? 'via' : 'arrive';
+      else if (m.type === 'roundabout' || m.type === 'rotary') dir = 'roundabout';
+      else if (m.modifier) dir = ({ 'straight': 'straight', 'slight right': 'slight-right', 'right': 'right', 'sharp right': 'sharp-right', 'uturn': 'uturn', 'sharp left': 'sharp-left', 'left': 'left', 'slight left': 'slight-left' })[m.modifier] || 'straight';
+      steps.push({ at: acc, dir, name: st.name || '' }); acc += st.distance;
+    }
+  });
   return build(coords, steps, r.duration, 'OSRM');
 }
 function build(coords, steps, duration, src) {
@@ -173,31 +187,65 @@ function build(coords, steps, duration, src) {
   steps.forEach(s => { s.point = pointAt({ coords, cum }, s.at).pt; s.minor = s.dir === 'straight' || s.dir === 'depart'; });
   return { coords, cum, steps, total: cum[cum.length - 1], duration, src };
 }
-async function getRoute(from, to) {
-  try { return await routeValhalla(from, to); }
-  catch (e) { console.warn('Valhalla failed', e); toast('Valhalla busy, trying OSRM (car only)...'); return await routeOSRM(from, to); }
+async function getRoute(pts) {
+  try { return await routeValhalla(pts); }
+  catch (e) { console.warn('Valhalla failed', e); toast('Valhalla busy, trying OSRM (car only)...'); return await routeOSRM(pts); }
 }
 
-async function planTo(dest) {
-  const from = S.fix ? [S.fix.lng, S.fix.lat] : (S.sim && S.sim.pos) || map.getCenter().toArray();
+/* ---------- route points: A (start, any place or GPS), B and C (optional stops), D (destination) ---------- */
+S.pts = [null, null, null, null]; S.active = 3;
+const CH_COL = ['#2da44e', '#d29922', '#d29922', '#d1242f'], markers = [];
+function restPts() { return S.pts.slice(1).filter(Boolean); }
+function renderChips() {
+  const box = $('pts'); box.innerHTML = '';
+  for (let i = 0; i < 4; i++) {
+    const p = S.pts[i], b = document.createElement('button');
+    b.className = 'chip' + (S.active === i ? ' on' : '') + (p ? ' set' : '');
+    const nm = p ? (p.name || T('pin')) : (i === 0 ? (S.fix ? T('myloc') : T('ptStart')) : i === 3 ? T('ptDest') : T('ptStop'));
+    const dot = document.createElement('i'); dot.style.background = CH_COL[i]; dot.textContent = 'ABCD'[i];
+    const sp = document.createElement('span'); sp.textContent = nm;
+    b.append(dot, sp);
+    b.onclick = () => { S.active = i; renderChips(); toast(T('tapMap') + ' ' + 'ABCD'[i], 2500); };
+    if (p) { const x = document.createElement('u'); x.textContent = '✕'; x.onclick = e => { e.stopPropagation(); clearPt(i); }; b.appendChild(x); }
+    box.appendChild(b);
+  }
+}
+function syncMarkers() {
+  for (let i = 0; i < 4; i++) {
+    if (markers[i]) { markers[i].remove(); markers[i] = null; }
+    const p = S.pts[i]; if (!p) continue;
+    const el = document.createElement('div'); el.className = 'dest'; el.style.background = CH_COL[i]; el.textContent = 'ABCD'[i];
+    markers[i] = new maplibregl.Marker({ element: el }).setLngLat(p.ll).addTo(map);
+  }
+}
+function clearPt(i) {
+  S.pts[i] = null; syncMarkers(); S.active = 3; renderChips();
+  if (restPts().length) planRoute();
+  else { S.route = null; S.dest = null; setRouteLine([]); $('goBtn').disabled = $('simBtn').disabled = $('gmapBtn').disabled = true; $('info').textContent = T('hint'); }
+}
+async function planRoute() {
+  const rest = restPts(); if (!rest.length) return;
+  const startLL = S.pts[0] ? S.pts[0].ll : S.fix ? [S.fix.lng, S.fix.lat] : (S.sim && S.sim.pos) || null;
+  if (!startLL) { $('info').textContent = T('needStart'); S.active = 0; renderChips(); return; } // no GPS and no start picked
+  const pts = [startLL, ...rest.map(p => p.ll)];
   $('info').textContent = T('finding');
   try {
-    const r = await getRoute(from, dest);
-    S.route = r; S.dest = dest; S.lastIdx = 0; S.spoken = {};
+    const r = await getRoute(pts);
+    r.viaPts = pts.slice(1); S.route = r; S.dest = pts[pts.length - 1]; S.lastIdx = 0; S.spoken = {};
     setRouteLine(r.coords);
     const b = r.coords.reduce((bb, c) => bb.extend(c), new maplibregl.LngLatBounds(r.coords[0], r.coords[0]));
     map.fitBounds(b, { padding: { top: 200, bottom: 200, left: 40, right: 40 }, pitch: 0, bearing: 0 });
     $('info').textContent = `${(r.total / 1000).toFixed(1)} km · ${Math.round(r.duration / 60)} min · ${r.src}`;
     $('goBtn').disabled = false; $('simBtn').disabled = false; $('gmapBtn').disabled = false;
-    localStorage.setItem('lastRoute', JSON.stringify({ route: r, dest, mode: S.mode }));
+    localStorage.setItem('lastRoute', JSON.stringify({ route: r, pts: S.pts, mode: S.mode }));
   } catch (e) { console.error(e); $('info').textContent = 'Route failed: ' + e.message; toast(T('routeFail')); }
 }
+function planTo(dest) { S.pts[3] = { ll: dest, name: '' }; syncMarkers(); renderChips(); return planRoute(); } // kept for simple "go to this point" calls
 function setDest(pt, label) {
-  if (destMarker) destMarker.remove();
-  const el = document.createElement('div'); el.className = 'dest';
-  destMarker = new maplibregl.Marker({ element: el }).setLngLat(pt).addTo(map);
-  $('info').textContent = (label || '') + ' ' + T('selected');
-  planTo(pt);
+  const i = S.active; S.pts[i] = { ll: pt, name: label || '' };
+  S.active = 3; syncMarkers(); renderChips();
+  if (restPts().length) { $('info').textContent = (label || '') + ' ' + T('selected'); planRoute(); }
+  else $('info').textContent = T('startSet'); // only the start is set so far
 }
 
 /* ---------- search (Photon) ---------- */
@@ -222,9 +270,9 @@ $('q').addEventListener('input', () => {
 });
 
 /* ---------- options ---------- */
-$('modeBtn').onclick = () => { S.mode = S.mode === 'car' ? 'moto' : 'car'; applyLang(); if (S.dest && !S.nav) planTo(S.dest); };
+$('modeBtn').onclick = () => { S.mode = S.mode === 'car' ? 'moto' : 'car'; applyLang(); if (restPts().length && !S.nav) planRoute(); };
 $('langBtn').onclick = () => { S.lang = S.lang === 'en' ? 'th' : 'en'; localStorage.setItem('lang', S.lang); applyLang(); };
-['noToll', 'noHw'].forEach(id => $(id).onchange = () => { if (S.dest && !S.nav) planTo(S.dest); });
+['noToll', 'noHw'].forEach(id => $(id).onchange = () => { if (restPts().length && !S.nav) planRoute(); });
 
 /* ---------- voice ---------- */
 function say(text) {
@@ -336,7 +384,9 @@ function smoothAngle(a, b) { if (a == null) return b; let d = ((b - a + 540) % 3
 async function reroute(fix) {
   toast(T('rerouting')); say(T('rerouting'));
   try {
-    const r = await getRoute([fix.lng, fix.lat], S.dest);
+    const passed = S.route.steps.filter(s => s.dir === 'via' && s.at < (S.lastSnap ? S.lastSnap.along : 0) - 5).length;
+    const rem = (S.route.viaPts || [S.dest]).slice(passed);
+    const r = await getRoute([[fix.lng, fix.lat], ...rem]); r.viaPts = rem;
     S.route = r; S.lastIdx = 0; S.spoken = {}; S.insetStep = -1; setRouteLine(r.coords);
     if (S.sim) { S.sim.d = 0; S.sim.off = false; S.sim.pos = [fix.lng, fix.lat]; }
   } catch (e) { toast('Reroute failed'); }
@@ -361,14 +411,14 @@ function updateBanner(along) {
     if (dist < 70 && !S.spoken[i + 'b']) { S.spoken[i + 'b'] = 1; say(speakPhrase(st, 0)); }
   } else if (st.dir === 'arrive' && dist < 40 && !S.spoken.arr) { S.spoken.arr = 1; say(stepText(st)); }
   // junction inset
-  const needInset = (!st.minor && st.dir !== 'arrive') && dist < 300 && S.insetOff !== i;
+  const needInset = (!st.minor && st.dir !== 'arrive' && st.dir !== 'via') && dist < 300 && S.insetOff !== i;
   if (needInset) showInset(i, st, dist); else if (!$('inset').hidden) $('inset').hidden = true;
   if (st.dir === 'arrive' && dist < 15 && !S.arrived) { S.arrived = true; toast(stepText(st), 6000); }
 }
 function arrowSVG(dir, ang) {
-  if (dir === 'arrive') return '<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+  if (dir === 'arrive' || dir === 'via') return '<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
   if (dir === 'roundabout') return '<svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="2.4" d="M12 4a8 8 0 1 1-8 8"/><path fill="#fff" d="M2 9l2 5 4-4z"/></svg>';
-  return `<svg viewBox="0 0 24 24" style="transform:rotate(${ang}deg)"><path fill="#fff" d="M12 2L5 11h4v11h6V11h4z"/></svg>`;
+  return `<div class="arot" style="transform:rotate(${ang}deg)"><svg class="nudge" viewBox="0 0 24 24"><path fill="#fff" d="M12 2L5 11h4v11h6V11h4z"/></svg></div>`;
 }
 
 /* ---------- junction inset (small second map) ---------- */
@@ -384,12 +434,40 @@ function ensureInset() {
     inset.addLayer({ id: 'seg', type: 'line', source: 'seg', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#1f6feb', 'line-width': 8 } });
     const el = document.createElement('div'); el.className = 'icar';
     inset._car = new maplibregl.Marker({ element: el, rotationAlignment: 'map', pitchAlignment: 'map' }).setLngLat(BANGKOK).addTo(inset);
+    // three arrows that travel along the highlighted route through the junction (the "which way to go" animation)
+    inset._arrows = [0, 1, 2].map(() => {
+      const a = document.createElement('div'); a.className = 'aarrow';
+      return new maplibregl.Marker({ element: a, rotationAlignment: 'map', pitchAlignment: 'map' }).setLngLat(BANGKOK).addTo(inset);
+    });
     inset._ready = true; if (inset._pending) inset._pending();
   });
   return inset;
 }
+function mkPath(coords) {
+  const cum = [0]; for (let i = 1; i < coords.length; i++) cum.push(cum[i - 1] + hav(coords[i - 1], coords[i]));
+  return { coords, cum, total: cum[cum.length - 1] };
+}
+let insetAnim = null;
+function startInsetAnim() {
+  if (insetAnim) return;
+  const tick = t => {
+    if ($('inset').hidden || !S.nav || !S.insetPath || !inset || !inset._arrows) { insetAnim = null; return; }
+    const P = S.insetPath;
+    if (P.total > 1) for (let k = 0; k < 3; k++) {
+      const f = ((t / 2000) + k / 3) % 1, q = pointAt(P, f * P.total), m = inset._arrows[k];
+      m.setLngLat(q.pt); m.setRotation(q.hdg); // heading is relative to north; the map's own rotation is applied by 'map' alignment
+      m.getElement().style.opacity = Math.sin(f * Math.PI); // fade in at the start, out at the end
+    }
+    insetAnim = requestAnimationFrame(tick);
+  };
+  insetAnim = requestAnimationFrame(tick);
+}
 // X closes the junction window for this turn only (it comes back for the next turn)
-$('insetClose').onclick = e => { e.stopPropagation(); S.insetOff = S.insetStep; $('inset').hidden = true; };
+$('insetClose').onclick = e => {
+  e.stopPropagation();
+  if ($('inset').classList.contains('big')) { $('inset').onclick(); return; } // full-screen: X goes back to the small window
+  S.insetOff = S.insetStep; $('inset').hidden = true;
+};
 // tap the inset to enlarge it (more map), tap again to shrink
 $('inset').onclick = () => {
   const el = $('inset'); el.classList.toggle('big'); $('insetHint').textContent = el.classList.contains('big') ? '⤡' : '⤢';
@@ -405,6 +483,7 @@ function showInset(i, st, dist) {
       // highlight a longer stretch of the route: 150 m before to 200 m after the turn
       m.getSource('seg').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: slice(R, Math.max(0, st.at - 150), Math.min(R.total, st.at + 200)) } });
       const a = pointAt(R, Math.max(0, st.at - 40)).pt;
+      S.insetPath = mkPath(slice(R, Math.max(0, st.at - 70), Math.min(R.total, st.at + 90)));
       m.resize();
       // wider area (zoom 16.4, 17 when enlarged-out) with the junction placed in the upper part so the road you are coming from is visible below it
       m.jumpTo({ center: st.point, bearing: bearing(a, st.point), zoom: big ? 16.9 : 16.2, pitch: 0, padding: { top: 0, bottom: Math.round($('insetMap').clientHeight * 0.25), left: 0, right: 0 } });
@@ -415,7 +494,8 @@ function showInset(i, st, dist) {
     $('insetLabel').innerHTML = '';
     const b = document.createElement('div'); b.textContent = big ? stepText(st) : stepText({ ...st, name: '' }); b.style.fontWeight = '600'; $('insetLabel').appendChild(b);
     if (nx && big) { const t = document.createElement('div'); t.style.opacity = '.8'; t.textContent = T('then') + stepText(nx) + ' (' + fmtDist(nx.at - st.at) + ')'; $('insetLabel').appendChild(t); }
-    if (m._car && S.lastSnap) { m._car.setLngLat(S.lastSnap.pos); m._car.setRotation((S.lastSnap.hdg || 0) - m.getBearing()); }
+    if (m._car && S.lastSnap) { m._car.setLngLat(S.lastSnap.pos); m._car.setRotation(S.lastSnap.hdg || 0); }
+    startInsetAnim();
   };
   if (m._ready) go(); else m._pending = go;
 }
@@ -445,19 +525,20 @@ $('offRouteBtn').onclick = () => { if (S.sim) { S.sim.off = true; toast(T('drift
 
 /* ---------- live traffic: hand off to Google Maps (plain link, no key, no account) ---------- */
 $('gmapBtn').onclick = () => {
-  if (!S.dest) return;
+  const rest = restPts().map(p => p.ll); if (!rest.length) return;
   const mode = S.mode === 'moto' ? 'two-wheeler' : 'driving';
-  const org = S.fix ? `&origin=${S.fix.lat},${S.fix.lng}` : '';
-  window.open(`https://www.google.com/maps/dir/?api=1${org}&destination=${S.dest[1]},${S.dest[0]}&travelmode=${mode}`, '_blank', 'noopener');
+  const st = S.pts[0] ? S.pts[0].ll : S.fix ? [S.fix.lng, S.fix.lat] : null, dest = rest.pop();
+  const org = st ? `&origin=${st[1]},${st[0]}` : '', wp = rest.length ? '&waypoints=' + rest.map(p => p[1] + ',' + p[0]).join('%7C') : '';
+  window.open(`https://www.google.com/maps/dir/?api=1${org}&destination=${dest[1]},${dest[0]}${wp}&travelmode=${mode}`, '_blank', 'noopener');
 };
 
 /* ---------- last route ---------- */
 $('lastBtn').onclick = () => {
   const j = localStorage.getItem('lastRoute'); if (!j) { toast(T('noSaved')); return; }
-  const o = JSON.parse(j); S.route = o.route; S.dest = o.dest; S.mode = o.mode; applyLang();
-  setRouteLine(o.route.coords);
-  if (destMarker) destMarker.remove();
-  const el = document.createElement('div'); el.className = 'dest'; destMarker = new maplibregl.Marker({ element: el }).setLngLat(o.dest).addTo(map);
+  const o = JSON.parse(j); S.route = o.route; S.mode = o.mode; applyLang();
+  S.pts = o.pts || [null, null, null, o.dest ? { ll: o.dest, name: '' } : null]; S.active = 3;
+  S.dest = (restPts().slice(-1)[0] || {}).ll || null;
+  setRouteLine(o.route.coords); syncMarkers(); renderChips();
   const b = o.route.coords.reduce((bb, c) => bb.extend(c), new maplibregl.LngLatBounds(o.route.coords[0], o.route.coords[0]));
   map.fitBounds(b, { padding: { top: 200, bottom: 200, left: 40, right: 40 } });
   $('goBtn').disabled = $('simBtn').disabled = $('gmapBtn').disabled = false;
@@ -510,6 +591,15 @@ $('offStart').onclick = async () => {
   } catch (e) { $('offInfo').textContent = 'Download failed: ' + e.message; }
 };
 
+/* ---------- full screen (Android / desktop browsers; iPhone Safari needs Add to Home Screen) ---------- */
+$('fsBtn').onclick = () => {
+  const d = document, el = d.documentElement;
+  if (d.fullscreenElement || d.webkitFullscreenElement) { (d.exitFullscreen || d.webkitExitFullscreen).call(d); return; }
+  const req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!req) { toast(T('fsHint'), 8000); return; }
+  try { const p = req.call(el); if (p && p.catch) p.catch(() => toast(T('fsHint'), 8000)); } catch (e) { toast(T('fsHint'), 8000); }
+};
+
 /* ---------- options row: hide / show (remembered) ---------- */
 function setOpts(show) { $('opts').hidden = !show; $('optsBtn').textContent = show ? '▲' : '⚙'; localStorage.setItem('opts', show ? '1' : '0'); }
 $('optsBtn').onclick = () => setOpts($('opts').hidden);
@@ -525,7 +615,7 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadSW && !S.nav && !S._reloaded) { S._reloaded = true; location.reload(); } });
 }
 if (navigator.geolocation) navigator.geolocation.getCurrentPosition(p => {
-  S.fix = { lng: p.coords.longitude, lat: p.coords.latitude };
+  S.fix = { lng: p.coords.longitude, lat: p.coords.latitude }; renderChips();
   // only jump to GPS if inside Thailand; otherwise stay on Bangkok
   if (p.coords.latitude > 5.5 && p.coords.latitude < 20.5 && p.coords.longitude > 97.3 && p.coords.longitude < 105.7) map.jumpTo({ center: [p.coords.longitude, p.coords.latitude], zoom: 14 });
 }, () => { }, { timeout: 8000 });
