@@ -210,7 +210,8 @@ function syncMarkers() {
   markers.forEach(m => m && m.remove()); markers.length = 0;
   S.list.forEach((p, i) => {
     const el = document.createElement('div'); el.className = 'dest';
-    el.style.background = i === S.list.length - 1 ? '#d1242f' : '#d29922'; el.textContent = i + 1; // last point (red) is the destination
+    // last point (red) is the destination; with "Start from my location" off, point 1 (green) is the start
+    el.style.background = i === S.list.length - 1 ? '#d1242f' : (i === 0 && !$('gpsStart').checked) ? '#2da44e' : '#d29922'; el.textContent = i + 1;
     el.onclick = e => { e.stopPropagation(); if (!S.nav) removePoint(i); };
     markers.push(new maplibregl.Marker({ element: el }).setLngLat(p.ll).addTo(map));
   });
@@ -222,10 +223,10 @@ function removePoint(i) {
 }
 async function planRoute() {
   if (!S.list.length) return;
-  const gps = S.fix ? [S.fix.lng, S.fix.lat] : (S.sim && S.sim.pos) || null;
-  // with GPS the route starts at your position; without GPS the first point you picked is the start
+  const gps = !$('gpsStart').checked ? null : S.fix ? [S.fix.lng, S.fix.lat] : (S.sim && S.sim.pos) || null;
+  // "Start from my location" on: the route starts at your position (needs GPS). Off, or no GPS: the first point you picked is the start
   const pts = gps ? [gps, ...S.list.map(p => p.ll)] : S.list.map(p => p.ll);
-  if (pts.length < 2) { clearRoute(); $('info').textContent = T('startSet'); return; }
+  if (pts.length < 2) { clearRoute(); $('info').textContent = T($('gpsStart').checked ? 'startSet' : 'startOwn'); return; }
   $('info').textContent = T('finding');
   try {
     const r = await getRoute(pts);
@@ -550,7 +551,7 @@ $('offRouteBtn').onclick = () => { if (S.sim) { S.sim.off = true; toast(T('drift
 $('gmapBtn').onclick = () => {
   if (!S.list.length) return;
   const mode = S.mode === 'moto' ? 'two-wheeler' : 'driving';
-  const all = S.list.map(p => p.ll), gps = S.fix ? [S.fix.lng, S.fix.lat] : null;
+  const all = S.list.map(p => p.ll), gps = $('gpsStart').checked && S.fix ? [S.fix.lng, S.fix.lat] : null;
   const st = gps || (all.length > 1 ? all.shift() : null), dest = all.pop();
   if (!dest) return;
   const org = st ? `&origin=${st[1]},${st[0]}` : '', wp = all.length ? '&waypoints=' + all.map(p => p[1] + ',' + p[0]).join('%7C') : '';
@@ -624,6 +625,15 @@ $('fsBtn').onclick = () => {
   const req = el.requestFullscreen || el.webkitRequestFullscreen;
   if (!req) { toast(T('fsHint'), 8000); return; }
   try { const p = req.call(el); if (p && p.catch) p.catch(() => toast(T('fsHint'), 8000)); } catch (e) { toast(T('fsHint'), 8000); }
+};
+
+/* ---------- "Start from my location" option (off = the first picked point is the start, even with GPS on) ---------- */
+Object.assign(I18N.en, { gpsStart: 'Start from my location', startOwn: 'Point 1 is the start. Long press to add the next points.' });
+Object.assign(I18N.th, { gpsStart: 'เริ่มจากตำแหน่งฉัน', startOwn: 'จุดที่ 1 คือจุดเริ่มต้น กดค้างเพื่อเพิ่มจุดถัดไป' });
+$('gpsStart').checked = localStorage.getItem('gpsStart') !== '0';
+$('gpsStart').onchange = () => {
+  localStorage.setItem('gpsStart', $('gpsStart').checked ? '1' : '0'); syncMarkers();
+  if (S.list.length && !S.nav) planRoute();
 };
 
 /* ---------- options row: hide / show (remembered) ---------- */
