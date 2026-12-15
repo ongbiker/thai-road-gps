@@ -69,8 +69,8 @@ function fmtDist(m) {
 }
 /* UI strings (screen language follows the EN/TH button) */
 const I18N = {
-  en: { fs: '⛶ Full screen', fsHint: 'Full screen: on iPhone tap Share, then Add to Home Screen, and open the app from your home screen.', myloc: 'My location', ptStart: 'Start', ptDest: 'Destination', ptStop: 'Stop', needStart: 'Pick a start point A (or allow GPS) first', startSet: 'Start set. Now pick the destination.', tapMap: 'Tap the map or search to set point', viewroad: 'View: Road', viewwide: 'View: Wide', viewtop: 'View: Top', keepOn: 'Keep screen on', gmap: 'Traffic in Google Maps', search: 'Search place (Thailand)...', noToll: 'Avoid tolls', noHw: 'Avoid highways', voice: 'Voice', hint: 'Tap the map or search to pick a destination', go: 'Go', sim: 'Simulate', stop: 'Stop', recenter: 'Recenter', last: 'Last route', offline: 'Offline maps', pause: 'Pause', resume: 'Resume', skip: 'Next turn', offroute: 'Go off route', offTitle: 'Offline maps', r10: '10 km around me', r25: '25 km around me', r50: '50 km around me', download: 'Download', deleteAll: 'Delete all', close: 'Close', car: 'Car', moto: 'Moto', finding: 'Finding route...', then: 'Then ', left: 'left', min: 'min', rerouting: 'Rerouting...', noSaved: 'No saved route', searchFail: 'Search unavailable', routeFail: 'Could not get a route (offline or API busy)', pin: 'Dropped pin', selected: 'selected', saved: 'Saved route', drift: 'Drifting off route...' },
-  th: { fs: '⛶ เต็มจอ', fsHint: 'เต็มจอ: บน iPhone แตะปุ่มแชร์ แล้วเลือก เพิ่มไปยังหน้าจอโฮม จากนั้นเปิดแอปจากหน้าจอโฮม', myloc: 'ตำแหน่งฉัน', ptStart: 'ต้นทาง', ptDest: 'ปลายทาง', ptStop: 'จุดแวะ', needStart: 'เลือกจุดเริ่มต้น A (หรืออนุญาต GPS) ก่อน', startSet: 'ตั้งต้นทางแล้ว เลือกปลายทาง', tapMap: 'แตะแผนที่หรือค้นหาเพื่อตั้งจุด', viewroad: 'มุมมอง: ถนน', viewwide: 'มุมมอง: กว้าง', viewtop: 'มุมมอง: จากบน', keepOn: 'เปิดหน้าจอค้างไว้', gmap: 'ดูการจราจรใน Google Maps', search: 'ค้นหาสถานที่ (ประเทศไทย)...', noToll: 'เลี่ยงทางด่วน/ค่าผ่านทาง', noHw: 'เลี่ยงทางหลวง', voice: 'เสียงนำทาง', hint: 'แตะแผนที่หรือค้นหาเพื่อเลือกปลายทาง', go: 'เริ่ม', sim: 'จำลอง', stop: 'หยุด', recenter: 'กลับตำแหน่งฉัน', last: 'เส้นทางล่าสุด', offline: 'แผนที่ออฟไลน์', pause: 'หยุดชั่วคราว', resume: 'เล่นต่อ', skip: 'ทางแยกถัดไป', offroute: 'ออกนอกเส้นทาง', offTitle: 'แผนที่ออฟไลน์', r10: 'รอบตัว 10 กม.', r25: 'รอบตัว 25 กม.', r50: 'รอบตัว 50 กม.', download: 'ดาวน์โหลด', deleteAll: 'ลบทั้งหมด', close: 'ปิด', car: 'รถยนต์', moto: 'มอเตอร์ไซค์', finding: 'กำลังหาเส้นทาง...', then: 'จากนั้น ', left: 'เหลือ', min: 'นาที', rerouting: 'กำลังคำนวณเส้นทางใหม่...', noSaved: 'ไม่มีเส้นทางที่บันทึกไว้', searchFail: 'ค้นหาไม่ได้', routeFail: 'หาเส้นทางไม่ได้ (ออฟไลน์หรือเซิร์ฟเวอร์ไม่ว่าง)', pin: 'ปักหมุด', selected: 'ถูกเลือกแล้ว', saved: 'เส้นทางที่บันทึก', drift: 'กำลังออกนอกเส้นทาง...' }
+  en: { multi: 'Start & stops (A–D)', fs: '⛶ Full screen', fsHint: 'Full screen: on iPhone tap Share, then Add to Home Screen, and open the app from your home screen.', myloc: 'My location', ptStart: 'Start', ptDest: 'Destination', ptStop: 'Stop', needStart: 'No GPS yet. Allow location, or turn on "Start & stops" in ⚙ options and pick a start A.', startSet: 'Start set. Now pick the destination.', tapMap: 'Tap the map or search to set point', viewroad: 'View: Road', viewwide: 'View: Wide', viewtop: 'View: Top', keepOn: 'Keep screen on', gmap: 'Traffic in Google Maps', search: 'Search place (Thailand)...', noToll: 'Avoid tolls', noHw: 'Avoid highways', voice: 'Voice', hint: 'Tap the map or search to pick a destination', go: 'Go', sim: 'Simulate', stop: 'Stop', recenter: 'Recenter', last: 'Last route', offline: 'Offline maps', pause: 'Pause', resume: 'Resume', skip: 'Next turn', offroute: 'Go off route', offTitle: 'Offline maps', r10: '10 km around me', r25: '25 km around me', r50: '50 km around me', download: 'Download', deleteAll: 'Delete all', close: 'Close', car: 'Car', moto: 'Moto', finding: 'Finding route...', then: 'Then ', left: 'left', min: 'min', rerouting: 'Rerouting...', noSaved: 'No saved route', searchFail: 'Search unavailable', routeFail: 'Could not get a route (offline or API busy)', pin: 'Dropped pin', selected: 'selected', saved: 'Saved route', drift: 'Drifting off route...' },
+  th: { multi: 'ต้นทาง/จุดแวะ (A–D)', fs: '⛶ เต็มจอ', fsHint: 'เต็มจอ: บน iPhone แตะปุ่มแชร์ แล้วเลือก เพิ่มไปยังหน้าจอโฮม จากนั้นเปิดแอปจากหน้าจอโฮม', myloc: 'ตำแหน่งฉัน', ptStart: 'ต้นทาง', ptDest: 'ปลายทาง', ptStop: 'จุดแวะ', needStart: 'ยังไม่มี GPS กรุณาอนุญาตตำแหน่ง หรือเปิด "ต้นทาง/จุดแวะ" ในตัวเลือก ⚙ แล้วเลือกต้นทาง A', startSet: 'ตั้งต้นทางแล้ว เลือกปลายทาง', tapMap: 'แตะแผนที่หรือค้นหาเพื่อตั้งจุด', viewroad: 'มุมมอง: ถนน', viewwide: 'มุมมอง: กว้าง', viewtop: 'มุมมอง: จากบน', keepOn: 'เปิดหน้าจอค้างไว้', gmap: 'ดูการจราจรใน Google Maps', search: 'ค้นหาสถานที่ (ประเทศไทย)...', noToll: 'เลี่ยงทางด่วน/ค่าผ่านทาง', noHw: 'เลี่ยงทางหลวง', voice: 'เสียงนำทาง', hint: 'แตะแผนที่หรือค้นหาเพื่อเลือกปลายทาง', go: 'เริ่ม', sim: 'จำลอง', stop: 'หยุด', recenter: 'กลับตำแหน่งฉัน', last: 'เส้นทางล่าสุด', offline: 'แผนที่ออฟไลน์', pause: 'หยุดชั่วคราว', resume: 'เล่นต่อ', skip: 'ทางแยกถัดไป', offroute: 'ออกนอกเส้นทาง', offTitle: 'แผนที่ออฟไลน์', r10: 'รอบตัว 10 กม.', r25: 'รอบตัว 25 กม.', r50: 'รอบตัว 50 กม.', download: 'ดาวน์โหลด', deleteAll: 'ลบทั้งหมด', close: 'ปิด', car: 'รถยนต์', moto: 'มอเตอร์ไซค์', finding: 'กำลังหาเส้นทาง...', then: 'จากนั้น ', left: 'เหลือ', min: 'นาที', rerouting: 'กำลังคำนวณเส้นทางใหม่...', noSaved: 'ไม่มีเส้นทางที่บันทึกไว้', searchFail: 'ค้นหาไม่ได้', routeFail: 'หาเส้นทางไม่ได้ (ออฟไลน์หรือเซิร์ฟเวอร์ไม่ว่าง)', pin: 'ปักหมุด', selected: 'ถูกเลือกแล้ว', saved: 'เส้นทางที่บันทึก', drift: 'กำลังออกนอกเส้นทาง...' }
 };
 function T(k) { return (I18N[S.lang] || I18N.en)[k] || I18N.en[k] || k; }
 function applyLang() {
@@ -226,7 +226,10 @@ function clearPt(i) {
 async function planRoute() {
   const rest = restPts(); if (!rest.length) return;
   const startLL = S.pts[0] ? S.pts[0].ll : S.fix ? [S.fix.lng, S.fix.lat] : (S.sim && S.sim.pos) || null;
-  if (!startLL) { $('info').textContent = T('needStart'); S.active = 0; renderChips(); return; } // no GPS and no start picked
+  if (!startLL) { // no GPS and no start picked: drop any old route so nothing stale stays on screen
+    S.route = null; setRouteLine([]); $('goBtn').disabled = $('simBtn').disabled = $('gmapBtn').disabled = true;
+    $('info').textContent = T('needStart'); S.active = $('multiOn').checked ? 0 : 3; renderChips(); return;
+  }
   const pts = [startLL, ...rest.map(p => p.ll)];
   $('info').textContent = T('finding');
   try {
@@ -538,6 +541,7 @@ $('lastBtn').onclick = () => {
   const o = JSON.parse(j); S.route = o.route; S.mode = o.mode; applyLang();
   S.pts = o.pts || [null, null, null, o.dest ? { ll: o.dest, name: '' } : null]; S.active = 3;
   S.dest = (restPts().slice(-1)[0] || {}).ll || null;
+  if (S.pts[0] || S.pts[1] || S.pts[2]) { $('multiOn').checked = true; applyMulti(true); } // a saved route with a start/stops needs the chips visible
   setRouteLine(o.route.coords); syncMarkers(); renderChips();
   const b = o.route.coords.reduce((bb, c) => bb.extend(c), new maplibregl.LngLatBounds(o.route.coords[0], o.route.coords[0]));
   map.fitBounds(b, { padding: { top: 200, bottom: 200, left: 40, right: 40 } });
@@ -599,6 +603,18 @@ $('fsBtn').onclick = () => {
   if (!req) { toast(T('fsHint'), 8000); return; }
   try { const p = req.call(el); if (p && p.catch) p.catch(() => toast(T('fsHint'), 8000)); } catch (e) { toast(T('fsHint'), 8000); }
 };
+
+/* ---------- Start point + stops (A-D) are an option: hidden unless switched on in the options ---------- */
+function applyMulti(keepPts) {
+  const on = $('multiOn').checked;
+  $('pts').hidden = !on; localStorage.setItem('multi', on ? '1' : '0');
+  if (!on && !keepPts && (S.pts[0] || S.pts[1] || S.pts[2])) { // switching off: drop A, B, C and keep only the destination, routed from GPS
+    S.pts[0] = S.pts[1] = S.pts[2] = null; S.active = 3; syncMarkers(); renderChips();
+    if (restPts().length && !S.nav) planRoute();
+  }
+}
+$('multiOn').onchange = () => applyMulti(false);
+$('multiOn').checked = localStorage.getItem('multi') === '1'; applyMulti(true);
 
 /* ---------- options row: hide / show (remembered) ---------- */
 function setOpts(show) { $('opts').hidden = !show; $('optsBtn').textContent = show ? '▲' : '⚙'; localStorage.setItem('opts', show ? '1' : '0'); }

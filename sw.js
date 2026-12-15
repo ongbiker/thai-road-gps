@@ -1,5 +1,5 @@
 // Service worker: app shell + map tile cache (works offline once visited/downloaded)
-const SHELL = 'shell-v14';
+const SHELL = 'shell-v16';
 const TILES = 'tiles-v1';
 const SHELL_FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json', 'lib/maplibre-gl.js', 'lib/maplibre-gl.css'];
 
