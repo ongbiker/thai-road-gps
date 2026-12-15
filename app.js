@@ -69,8 +69,8 @@ function fmtDist(m) {
 }
 /* UI strings (screen language follows the EN/TH button) */
 const I18N = {
-  en: { keepOn: 'Keep screen on', gmap: 'Traffic in Google Maps', search: 'Search place (Thailand)...', noToll: 'Avoid tolls', noHw: 'Avoid highways', voice: 'Voice', hint: 'Tap the map or search to pick a destination', go: 'Go', sim: 'Simulate', stop: 'Stop', recenter: 'Recenter', last: 'Last route', offline: 'Offline maps', pause: 'Pause', resume: 'Resume', skip: 'Next turn', offroute: 'Go off route', offTitle: 'Offline maps', r10: '10 km around me', r25: '25 km around me', r50: '50 km around me', download: 'Download', deleteAll: 'Delete all', close: 'Close', car: 'Car', moto: 'Moto', finding: 'Finding route...', then: 'Then ', left: 'left', min: 'min', rerouting: 'Rerouting...', noSaved: 'No saved route', searchFail: 'Search unavailable', routeFail: 'Could not get a route (offline or API busy)', pin: 'Dropped pin', selected: 'selected', saved: 'Saved route', drift: 'Drifting off route...' },
-  th: { keepOn: 'เปิดหน้าจอค้างไว้', gmap: 'ดูการจราจรใน Google Maps', search: 'ค้นหาสถานที่ (ประเทศไทย)...', noToll: 'เลี่ยงทางด่วน/ค่าผ่านทาง', noHw: 'เลี่ยงทางหลวง', voice: 'เสียงนำทาง', hint: 'แตะแผนที่หรือค้นหาเพื่อเลือกปลายทาง', go: 'เริ่ม', sim: 'จำลอง', stop: 'หยุด', recenter: 'กลับตำแหน่งฉัน', last: 'เส้นทางล่าสุด', offline: 'แผนที่ออฟไลน์', pause: 'หยุดชั่วคราว', resume: 'เล่นต่อ', skip: 'ทางแยกถัดไป', offroute: 'ออกนอกเส้นทาง', offTitle: 'แผนที่ออฟไลน์', r10: 'รอบตัว 10 กม.', r25: 'รอบตัว 25 กม.', r50: 'รอบตัว 50 กม.', download: 'ดาวน์โหลด', deleteAll: 'ลบทั้งหมด', close: 'ปิด', car: 'รถยนต์', moto: 'มอเตอร์ไซค์', finding: 'กำลังหาเส้นทาง...', then: 'จากนั้น ', left: 'เหลือ', min: 'นาที', rerouting: 'กำลังคำนวณเส้นทางใหม่...', noSaved: 'ไม่มีเส้นทางที่บันทึกไว้', searchFail: 'ค้นหาไม่ได้', routeFail: 'หาเส้นทางไม่ได้ (ออฟไลน์หรือเซิร์ฟเวอร์ไม่ว่าง)', pin: 'ปักหมุด', selected: 'ถูกเลือกแล้ว', saved: 'เส้นทางที่บันทึก', drift: 'กำลังออกนอกเส้นทาง...' }
+  en: { viewroad: 'View: Road', viewwide: 'View: Wide', viewtop: 'View: Top', keepOn: 'Keep screen on', gmap: 'Traffic in Google Maps', search: 'Search place (Thailand)...', noToll: 'Avoid tolls', noHw: 'Avoid highways', voice: 'Voice', hint: 'Tap the map or search to pick a destination', go: 'Go', sim: 'Simulate', stop: 'Stop', recenter: 'Recenter', last: 'Last route', offline: 'Offline maps', pause: 'Pause', resume: 'Resume', skip: 'Next turn', offroute: 'Go off route', offTitle: 'Offline maps', r10: '10 km around me', r25: '25 km around me', r50: '50 km around me', download: 'Download', deleteAll: 'Delete all', close: 'Close', car: 'Car', moto: 'Moto', finding: 'Finding route...', then: 'Then ', left: 'left', min: 'min', rerouting: 'Rerouting...', noSaved: 'No saved route', searchFail: 'Search unavailable', routeFail: 'Could not get a route (offline or API busy)', pin: 'Dropped pin', selected: 'selected', saved: 'Saved route', drift: 'Drifting off route...' },
+  th: { viewroad: 'มุมมอง: ถนน', viewwide: 'มุมมอง: กว้าง', viewtop: 'มุมมอง: จากบน', keepOn: 'เปิดหน้าจอค้างไว้', gmap: 'ดูการจราจรใน Google Maps', search: 'ค้นหาสถานที่ (ประเทศไทย)...', noToll: 'เลี่ยงทางด่วน/ค่าผ่านทาง', noHw: 'เลี่ยงทางหลวง', voice: 'เสียงนำทาง', hint: 'แตะแผนที่หรือค้นหาเพื่อเลือกปลายทาง', go: 'เริ่ม', sim: 'จำลอง', stop: 'หยุด', recenter: 'กลับตำแหน่งฉัน', last: 'เส้นทางล่าสุด', offline: 'แผนที่ออฟไลน์', pause: 'หยุดชั่วคราว', resume: 'เล่นต่อ', skip: 'ทางแยกถัดไป', offroute: 'ออกนอกเส้นทาง', offTitle: 'แผนที่ออฟไลน์', r10: 'รอบตัว 10 กม.', r25: 'รอบตัว 25 กม.', r50: 'รอบตัว 50 กม.', download: 'ดาวน์โหลด', deleteAll: 'ลบทั้งหมด', close: 'ปิด', car: 'รถยนต์', moto: 'มอเตอร์ไซค์', finding: 'กำลังหาเส้นทาง...', then: 'จากนั้น ', left: 'เหลือ', min: 'นาที', rerouting: 'กำลังคำนวณเส้นทางใหม่...', noSaved: 'ไม่มีเส้นทางที่บันทึกไว้', searchFail: 'ค้นหาไม่ได้', routeFail: 'หาเส้นทางไม่ได้ (ออฟไลน์หรือเซิร์ฟเวอร์ไม่ว่าง)', pin: 'ปักหมุด', selected: 'ถูกเลือกแล้ว', saved: 'เส้นทางที่บันทึก', drift: 'กำลังออกนอกเส้นทาง...' }
 };
 function T(k) { return (I18N[S.lang] || I18N.en)[k] || I18N.en[k] || k; }
 function applyLang() {
@@ -78,6 +78,7 @@ function applyLang() {
   document.querySelectorAll('[data-i]').forEach(e => { e.textContent = T(e.dataset.i); });
   document.querySelectorAll('[data-ph]').forEach(e => { e.placeholder = T(e.dataset.ph); });
   $('modeBtn').textContent = T(S.mode === 'car' ? 'car' : 'moto');
+  $('viewBtn').textContent = T('view' + S.view);
   $('langBtn').textContent = S.lang === 'th' ? 'ไทย' : 'EN';
   if (S.sim) $('pauseBtn').textContent = T(S.sim.paused ? 'resume' : 'pause');
   if (S.nav && S.lastSnap) updateBanner(S.lastSnap.along);
@@ -116,7 +117,7 @@ function speakPhrase(st, dist) {
 }
 
 /* ---------- map ---------- */
-const map = new maplibregl.Map({ container: 'map', style: STYLE, center: BANGKOK, zoom: 11, attributionControl: { compact: true }, maxPitch: 70 });
+const map = new maplibregl.Map({ container: 'map', style: STYLE, center: BANGKOK, zoom: 11, attributionControl: { compact: true }, maxPitch: 80 });
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
 let carMarker, destMarker;
 map.on('load', () => {
@@ -237,7 +238,7 @@ function startNav(simulate) {
   if (!S.route) return;
   S.nav = true; S.follow = true; S.lastIdx = 0; S.spoken = {}; S.offCount = 0; S.insetStep = -1;
   $('goBtn').hidden = $('simBtn').hidden = $('lastBtn').hidden = $('offBtn').hidden = true;
-  $('stopBtn').hidden = false; $('banner').hidden = false; $('top').style.display = 'none';
+  $('stopBtn').hidden = false; $('viewBtn').hidden = false; $('banner').hidden = false; $('top').style.display = 'none';
   if (!carMarker) { const el = document.createElement('div'); el.className = 'car'; carMarker = new maplibregl.Marker({ element: el, rotationAlignment: 'viewport', pitchAlignment: 'viewport' }); }
   carMarker.setLngLat(S.route.coords[0]).addTo(map);
   requestWake();
@@ -248,7 +249,7 @@ function stopNav() {
   if (S.watchId != null) navigator.geolocation.clearWatch(S.watchId); S.watchId = null;
   speechSynthesis && speechSynthesis.cancel();
   $('goBtn').hidden = $('simBtn').hidden = $('lastBtn').hidden = $('offBtn').hidden = false;
-  $('stopBtn').hidden = $('banner').hidden = $('inset').hidden = $('simBar').hidden = $('recBtn').hidden = true;
+  $('stopBtn').hidden = $('viewBtn').hidden = $('banner').hidden = $('inset').hidden = $('simBar').hidden = $('recBtn').hidden = true;
   $('top').style.display = '';
   if (carMarker) carMarker.remove();
   map.easeTo({ pitch: 0, bearing: 0, padding: { top: 0, bottom: 0, left: 0, right: 0 } });
@@ -309,13 +310,27 @@ function onFix(fix, dur) {
   S.lastSnap = { along: sn.along, pos, hdg };
   carMarker.setLngLat(pos);
   updateBanner(sn.along);
-  if (S.follow) {
-    const next = nextStep(sn.along), dnext = next ? next.at - sn.along : 1000;
-    const zoom = dnext < 120 ? 18 : dnext < 400 ? 17.2 : 16.2;
-    const hh = S.hdgSmooth = smoothAngle(S.hdgSmooth, hdg == null ? (S.hdgSmooth || 0) : hdg);
-    map.easeTo({ center: pos, bearing: hh, pitch: 55, zoom, padding: { top: Math.round(innerHeight * 0.38), bottom: 0, left: 0, right: 0 }, duration: dur, easing: x => x });
-  }
+  if (S.follow) applyCamera(pos, hdg, sn.along, dur);
 }
+
+/* Camera views: road = low chase camera behind the car (like looking down the road), wide = higher and further out, top = flat overhead.
+   3D buildings stay on in all of them (the map style extrudes buildings from zoom 14). */
+const VIEWS = {
+  road: { p: 74, z: [18.9, 18.5, 18.1], pad: 0.52 },
+  wide: { p: 55, z: [17.6, 16.9, 16.0], pad: 0.34 },
+  top:  { p: 0,  z: [17.3, 16.6, 15.8], pad: 0.20 }
+};
+S.view = localStorage.getItem('view') || 'road';
+function applyCamera(pos, hdg, along, dur) {
+  const V = VIEWS[S.view] || VIEWS.road, next = nextStep(along), dnext = next ? next.at - along : 1000;
+  const zoom = dnext < 120 ? V.z[0] : dnext < 400 ? V.z[1] : V.z[2];
+  const hh = S.hdgSmooth = smoothAngle(S.hdgSmooth, hdg == null ? (S.hdgSmooth || 0) : hdg);
+  map.easeTo({ center: pos, bearing: S.view === 'top' ? hh : hh, pitch: V.p, zoom, padding: { top: Math.round(innerHeight * V.pad), bottom: 0, left: 0, right: 0 }, duration: dur, easing: x => x });
+}
+$('viewBtn').onclick = () => {
+  const o = ['road', 'wide', 'top']; S.view = o[(o.indexOf(S.view) + 1) % o.length]; localStorage.setItem('view', S.view); applyLang();
+  if (S.nav && S.lastSnap) { S.follow = true; $('recBtn').hidden = true; applyCamera(S.lastSnap.pos, S.lastSnap.hdg, S.lastSnap.along, 700); }
+};
 function smoothAngle(a, b) { if (a == null) return b; let d = ((b - a + 540) % 360) - 180; return (a + d * 0.45 + 360) % 360; }
 
 async function reroute(fix) {
