@@ -236,7 +236,7 @@ function say(text) {
 /* ---------- navigation core ---------- */
 function startNav(simulate) {
   if (!S.route) return;
-  S.nav = true; S.follow = true; S.lastIdx = 0; S.spoken = {}; S.offCount = 0; S.insetStep = -1;
+  S.nav = true; S.follow = true; S.lastIdx = 0; S.spoken = {}; S.offCount = 0; S.insetStep = -1; S.insetOff = -1;
   $('goBtn').hidden = $('simBtn').hidden = $('lastBtn').hidden = $('offBtn').hidden = true;
   $('stopBtn').hidden = false; $('viewBtn').hidden = false; $('banner').hidden = false; $('top').style.display = 'none';
   if (!carMarker) { const el = document.createElement('div'); el.className = 'car'; carMarker = new maplibregl.Marker({ element: el, rotationAlignment: 'viewport', pitchAlignment: 'viewport' }); }
@@ -361,7 +361,7 @@ function updateBanner(along) {
     if (dist < 70 && !S.spoken[i + 'b']) { S.spoken[i + 'b'] = 1; say(speakPhrase(st, 0)); }
   } else if (st.dir === 'arrive' && dist < 40 && !S.spoken.arr) { S.spoken.arr = 1; say(stepText(st)); }
   // junction inset
-  const needInset = (!st.minor && st.dir !== 'arrive') && dist < 300;
+  const needInset = (!st.minor && st.dir !== 'arrive') && dist < 300 && S.insetOff !== i;
   if (needInset) showInset(i, st, dist); else if (!$('inset').hidden) $('inset').hidden = true;
   if (st.dir === 'arrive' && dist < 15 && !S.arrived) { S.arrived = true; toast(stepText(st), 6000); }
 }
@@ -388,10 +388,12 @@ function ensureInset() {
   });
   return inset;
 }
+// X closes the junction window for this turn only (it comes back for the next turn)
+$('insetClose').onclick = e => { e.stopPropagation(); S.insetOff = S.insetStep; $('inset').hidden = true; };
 // tap the inset to enlarge it (more map), tap again to shrink
 $('inset').onclick = () => {
   const el = $('inset'); el.classList.toggle('big'); $('insetHint').textContent = el.classList.contains('big') ? '⤡' : '⤢';
-  setTimeout(() => { if (inset) { inset.resize(); S.insetStep = -1; if (S.lastSnap) updateBanner(S.lastSnap.along); } }, 280);
+  setTimeout(() => { if (inset) { inset.resize(); S.insetStep = -1; /* re-run to redraw label for the new size */ if (S.lastSnap) updateBanner(S.lastSnap.along); } }, 280);
 };
 function showInset(i, st, dist) {
   $('inset').hidden = false;
@@ -405,14 +407,14 @@ function showInset(i, st, dist) {
       const a = pointAt(R, Math.max(0, st.at - 40)).pt;
       m.resize();
       // wider area (zoom 16.4, 17 when enlarged-out) with the junction placed in the upper part so the road you are coming from is visible below it
-      m.jumpTo({ center: st.point, bearing: bearing(a, st.point), zoom: big ? 16.9 : 16.4, pitch: 0, padding: { top: 0, bottom: Math.round($('insetMap').clientHeight * 0.25), left: 0, right: 0 } });
+      m.jumpTo({ center: st.point, bearing: bearing(a, st.point), zoom: big ? 16.9 : 16.2, pitch: 0, padding: { top: 0, bottom: Math.round($('insetMap').clientHeight * 0.25), left: 0, right: 0 } });
     }
     // live details: distance, instruction, what comes next, and the car position
     $('insetDist').textContent = fmtDist(dist);
     const nx = S.route.steps[i + 1];
     $('insetLabel').innerHTML = '';
-    const b = document.createElement('div'); b.textContent = stepText(st); b.style.fontWeight = '600'; $('insetLabel').appendChild(b);
-    if (nx) { const t = document.createElement('div'); t.style.opacity = '.8'; t.textContent = T('then') + stepText(nx) + ' (' + fmtDist(nx.at - st.at) + ')'; $('insetLabel').appendChild(t); }
+    const b = document.createElement('div'); b.textContent = big ? stepText(st) : stepText({ ...st, name: '' }); b.style.fontWeight = '600'; $('insetLabel').appendChild(b);
+    if (nx && big) { const t = document.createElement('div'); t.style.opacity = '.8'; t.textContent = T('then') + stepText(nx) + ' (' + fmtDist(nx.at - st.at) + ')'; $('insetLabel').appendChild(t); }
     if (m._car && S.lastSnap) { m._car.setLngLat(S.lastSnap.pos); m._car.setRotation((S.lastSnap.hdg || 0) - m.getBearing()); }
   };
   if (m._ready) go(); else m._pending = go;
