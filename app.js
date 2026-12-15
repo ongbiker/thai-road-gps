@@ -69,8 +69,8 @@ function fmtDist(m) {
 }
 /* UI strings (screen language follows the EN/TH button) */
 const I18N = {
-  en: { gmap: 'Traffic in Google Maps', search: 'Search place (Thailand)...', noToll: 'Avoid tolls', noHw: 'Avoid highways', voice: 'Voice', hint: 'Tap the map or search to pick a destination', go: 'Go', sim: 'Simulate', stop: 'Stop', recenter: 'Recenter', last: 'Last route', offline: 'Offline maps', pause: 'Pause', resume: 'Resume', skip: 'Next turn', offroute: 'Go off route', offTitle: 'Offline maps', r10: '10 km around me', r25: '25 km around me', r50: '50 km around me', download: 'Download', deleteAll: 'Delete all', close: 'Close', car: 'Car', moto: 'Moto', finding: 'Finding route...', then: 'Then ', left: 'left', min: 'min', rerouting: 'Rerouting...', noSaved: 'No saved route', searchFail: 'Search unavailable', routeFail: 'Could not get a route (offline or API busy)', pin: 'Dropped pin', selected: 'selected', saved: 'Saved route', drift: 'Drifting off route...' },
-  th: { gmap: 'ดูการจราจรใน Google Maps', search: 'ค้นหาสถานที่ (ประเทศไทย)...', noToll: 'เลี่ยงทางด่วน/ค่าผ่านทาง', noHw: 'เลี่ยงทางหลวง', voice: 'เสียงนำทาง', hint: 'แตะแผนที่หรือค้นหาเพื่อเลือกปลายทาง', go: 'เริ่ม', sim: 'จำลอง', stop: 'หยุด', recenter: 'กลับตำแหน่งฉัน', last: 'เส้นทางล่าสุด', offline: 'แผนที่ออฟไลน์', pause: 'หยุดชั่วคราว', resume: 'เล่นต่อ', skip: 'ทางแยกถัดไป', offroute: 'ออกนอกเส้นทาง', offTitle: 'แผนที่ออฟไลน์', r10: 'รอบตัว 10 กม.', r25: 'รอบตัว 25 กม.', r50: 'รอบตัว 50 กม.', download: 'ดาวน์โหลด', deleteAll: 'ลบทั้งหมด', close: 'ปิด', car: 'รถยนต์', moto: 'มอเตอร์ไซค์', finding: 'กำลังหาเส้นทาง...', then: 'จากนั้น ', left: 'เหลือ', min: 'นาที', rerouting: 'กำลังคำนวณเส้นทางใหม่...', noSaved: 'ไม่มีเส้นทางที่บันทึกไว้', searchFail: 'ค้นหาไม่ได้', routeFail: 'หาเส้นทางไม่ได้ (ออฟไลน์หรือเซิร์ฟเวอร์ไม่ว่าง)', pin: 'ปักหมุด', selected: 'ถูกเลือกแล้ว', saved: 'เส้นทางที่บันทึก', drift: 'กำลังออกนอกเส้นทาง...' }
+  en: { keepOn: 'Keep screen on', gmap: 'Traffic in Google Maps', search: 'Search place (Thailand)...', noToll: 'Avoid tolls', noHw: 'Avoid highways', voice: 'Voice', hint: 'Tap the map or search to pick a destination', go: 'Go', sim: 'Simulate', stop: 'Stop', recenter: 'Recenter', last: 'Last route', offline: 'Offline maps', pause: 'Pause', resume: 'Resume', skip: 'Next turn', offroute: 'Go off route', offTitle: 'Offline maps', r10: '10 km around me', r25: '25 km around me', r50: '50 km around me', download: 'Download', deleteAll: 'Delete all', close: 'Close', car: 'Car', moto: 'Moto', finding: 'Finding route...', then: 'Then ', left: 'left', min: 'min', rerouting: 'Rerouting...', noSaved: 'No saved route', searchFail: 'Search unavailable', routeFail: 'Could not get a route (offline or API busy)', pin: 'Dropped pin', selected: 'selected', saved: 'Saved route', drift: 'Drifting off route...' },
+  th: { keepOn: 'เปิดหน้าจอค้างไว้', gmap: 'ดูการจราจรใน Google Maps', search: 'ค้นหาสถานที่ (ประเทศไทย)...', noToll: 'เลี่ยงทางด่วน/ค่าผ่านทาง', noHw: 'เลี่ยงทางหลวง', voice: 'เสียงนำทาง', hint: 'แตะแผนที่หรือค้นหาเพื่อเลือกปลายทาง', go: 'เริ่ม', sim: 'จำลอง', stop: 'หยุด', recenter: 'กลับตำแหน่งฉัน', last: 'เส้นทางล่าสุด', offline: 'แผนที่ออฟไลน์', pause: 'หยุดชั่วคราว', resume: 'เล่นต่อ', skip: 'ทางแยกถัดไป', offroute: 'ออกนอกเส้นทาง', offTitle: 'แผนที่ออฟไลน์', r10: 'รอบตัว 10 กม.', r25: 'รอบตัว 25 กม.', r50: 'รอบตัว 50 กม.', download: 'ดาวน์โหลด', deleteAll: 'ลบทั้งหมด', close: 'ปิด', car: 'รถยนต์', moto: 'มอเตอร์ไซค์', finding: 'กำลังหาเส้นทาง...', then: 'จากนั้น ', left: 'เหลือ', min: 'นาที', rerouting: 'กำลังคำนวณเส้นทางใหม่...', noSaved: 'ไม่มีเส้นทางที่บันทึกไว้', searchFail: 'ค้นหาไม่ได้', routeFail: 'หาเส้นทางไม่ได้ (ออฟไลน์หรือเซิร์ฟเวอร์ไม่ว่าง)', pin: 'ปักหมุด', selected: 'ถูกเลือกแล้ว', saved: 'เส้นทางที่บันทึก', drift: 'กำลังออกนอกเส้นทาง...' }
 };
 function T(k) { return (I18N[S.lang] || I18N.en)[k] || I18N.en[k] || k; }
 function applyLang() {
@@ -252,13 +252,22 @@ function stopNav() {
   $('top').style.display = '';
   if (carMarker) carMarker.remove();
   map.easeTo({ pitch: 0, bearing: 0, padding: { top: 0, bottom: 0, left: 0, right: 0 } });
-  if (S.wake) { S.wake.release(); S.wake = null; }
 }
 $('goBtn').onclick = () => startNav(false);
 $('simBtn').onclick = () => startNav(true);
 $('stopBtn').onclick = stopNav;
-async function requestWake() { try { if ('wakeLock' in navigator) S.wake = await navigator.wakeLock.request('screen'); } catch (e) { } }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.nav) requestWake(); });
+/* Keep the screen on whenever the page is open (not only while navigating); toggle in the options row */
+async function requestWake() {
+  if (!$('keepOn').checked || S.wake || S.wakePending || !('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
+  S.wakePending = true;
+  try { S.wake = await navigator.wakeLock.request('screen'); S.wake.addEventListener('release', () => { S.wake = null; }); } catch (e) { }
+  S.wakePending = false;
+}
+function releaseWake() { if (S.wake) { S.wake.release(); S.wake = null; } }
+$('keepOn').onchange = () => $('keepOn').checked ? requestWake() : releaseWake();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') requestWake(); });
+['click', 'touchstart'].forEach(ev => document.addEventListener(ev, requestWake, { passive: true })); // retry after a first tap if the browser refused an automatic request
+requestWake();
 
 function startGPS() {
   if (!navigator.geolocation) { toast('No GPS in this browser'); return; }
