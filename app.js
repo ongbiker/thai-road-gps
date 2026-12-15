@@ -636,6 +636,11 @@ $('gpsStart').onchange = () => {
   if (S.list.length && !S.nav) planRoute();
 };
 
+/* ---------- bottom panel: hide / show (remembered) ---------- */
+function setBottom(min) { $('bottom').classList.toggle('min', min); $('botToggle').textContent = min ? '▲' : '▼'; localStorage.setItem('bottomMin', min ? '1' : '0'); }
+$('botToggle').onclick = () => setBottom(!$('bottom').classList.contains('min'));
+setBottom(localStorage.getItem('bottomMin') === '1');
+
 /* ---------- options row: hide / show (remembered) ---------- */
 function setOpts(show) { $('opts').hidden = !show; $('optsBtn').textContent = show ? '▲' : '⚙'; localStorage.setItem('opts', show ? '1' : '0'); }
 $('optsBtn').onclick = () => setOpts($('opts').hidden);

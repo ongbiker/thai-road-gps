@@ -41,6 +41,11 @@ button:disabled{background:#3a4559;color:#8b95a7}
 @media (max-height:700px){#inset{height:min(22vh,170px)}#inset.big{height:min(40vh,300px)}}
 .icar{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:21px solid #1f6feb;filter:drop-shadow(0 0 3px #fff)}
 #bottom{position:absolute;left:0;right:0;bottom:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0));background:linear-gradient(transparent,#0b1220e6 30%);z-index:5}
+#botToggle{position:absolute;left:50%;top:-26px;transform:translateX(-50%);padding:3px 22px;font-size:14px;line-height:1.2;background:#0b1220cc;border-radius:12px 12px 0 0}
+/* hidden panel: only the tab stays (plus Stop / View while navigating) */
+#bottom.min{background:none;padding-top:0}
+#bottom.min #info,#bottom.min #simBar{display:none}
+#bottom.min #btns>button:not(#stopBtn):not(#viewBtn){display:none}
 #info{font-size:15px;margin-bottom:8px;text-align:center}
 #btns,#simBar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:4px}
 #btns button,#simBar button{padding:8px 12px;font-size:14px}
