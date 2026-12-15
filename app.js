@@ -78,7 +78,6 @@ function applyLang() {
   document.querySelectorAll('[data-i]').forEach(e => { e.textContent = T(e.dataset.i); });
   document.querySelectorAll('[data-ph]').forEach(e => { e.placeholder = T(e.dataset.ph); });
   $('modeBtn').textContent = T(S.mode === 'car' ? 'car' : 'moto');
-  if (S.pts) renderChips();
   $('viewBtn').textContent = T('view' + S.view);
   $('langBtn').textContent = S.lang === 'th' ? 'ไทย' : 'EN';
   if (S.sim) $('pauseBtn').textContent = T(S.sim.paused ? 'resume' : 'pause');
@@ -129,7 +128,7 @@ map.on('load', () => {
 function empty() { return { type: 'Feature', geometry: { type: 'LineString', coordinates: [] } }; }
 function setRouteLine(coords) { const s = map.getSource('route'); if (s) s.setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: coords } }); }
 map.on('dragstart', () => { if (S.nav) { S.follow = false; $('recBtn').hidden = false; } });
-map.on('click', e => { if (S.nav) return; setDest([e.lngLat.lng, e.lngLat.lat], T('pin')); });
+map.on('click', e => { if (S.nav || (S.lpFired && Date.now() - S.lpFired < 900)) return; setDest([e.lngLat.lng, e.lngLat.lat], T('pin')); });
 $('recBtn').onclick = () => { S.follow = true; $('recBtn').hidden = true; };
 
 function toast(msg, ms = 3500) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => t.hidden = true, ms); }
@@ -192,45 +191,41 @@ async function getRoute(pts) {
   catch (e) { console.warn('Valhalla failed', e); toast('Valhalla busy, trying OSRM (car only)...'); return await routeOSRM(pts); }
 }
 
-/* ---------- route points: A (start, any place or GPS), B and C (optional stops), D (destination) ---------- */
-S.pts = [null, null, null, null]; S.active = 3;
-const CH_COL = ['#2da44e', '#d29922', '#d29922', '#d1242f'], markers = [];
-function restPts() { return S.pts.slice(1).filter(Boolean); }
-function renderChips() {
-  const box = $('pts'); box.innerHTML = '';
-  for (let i = 0; i < 4; i++) {
-    const p = S.pts[i], b = document.createElement('button');
-    b.className = 'chip' + (S.active === i ? ' on' : '') + (p ? ' set' : '');
-    const nm = p ? (p.name || T('pin')) : (i === 0 ? (S.fix ? T('myloc') : T('ptStart')) : i === 3 ? T('ptDest') : T('ptStop'));
-    const dot = document.createElement('i'); dot.style.background = CH_COL[i]; dot.textContent = 'ABCD'[i];
-    const sp = document.createElement('span'); sp.textContent = nm;
-    b.append(dot, sp);
-    b.onclick = () => { S.active = i; renderChips(); toast(T('tapMap') + ' ' + 'ABCD'[i], 2500); };
-    if (p) { const x = document.createElement('u'); x.textContent = '✕'; x.onclick = e => { e.stopPropagation(); clearPt(i); }; b.appendChild(x); }
-    box.appendChild(b);
-  }
-}
+/* ---------- route points: tap = destination, long press = add another point (up to 4, visited in the order added) ---------- */
+S.list = [];
+const markers = [], MAXP = 4;
+Object.assign(I18N.en, {
+  hint: 'Tap the map or search to pick a destination. Long press to add more points.',
+  startSet: 'Point 1 set. Long press to add the next point, or allow GPS to start from where you are.',
+  needStart: 'No GPS yet. Allow location, or long press to add a second point (the first becomes the start).',
+  added: 'Point added:', removed: 'Point removed', maxPts: 'Maximum 4 points. Tap a pin to remove one.', points: 'points'
+});
+Object.assign(I18N.th, {
+  hint: 'แตะแผนที่หรือค้นหาเพื่อเลือกปลายทาง กดค้างเพื่อเพิ่มจุด',
+  startSet: 'ตั้งจุดที่ 1 แล้ว กดค้างเพื่อเพิ่มจุดถัดไป หรืออนุญาต GPS เพื่อเริ่มจากตำแหน่งปัจจุบัน',
+  needStart: 'ยังไม่มี GPS กรุณาอนุญาตตำแหน่ง หรือกดค้างเพื่อเพิ่มจุดที่ 2 (จุดแรกจะเป็นต้นทาง)',
+  added: 'เพิ่มจุดที่', removed: 'ลบจุดแล้ว', maxPts: 'สูงสุด 4 จุด แตะหมุดเพื่อลบ', points: 'จุด'
+});
 function syncMarkers() {
-  for (let i = 0; i < 4; i++) {
-    if (markers[i]) { markers[i].remove(); markers[i] = null; }
-    const p = S.pts[i]; if (!p) continue;
-    const el = document.createElement('div'); el.className = 'dest'; el.style.background = CH_COL[i]; el.textContent = 'ABCD'[i];
-    markers[i] = new maplibregl.Marker({ element: el }).setLngLat(p.ll).addTo(map);
-  }
+  markers.forEach(m => m && m.remove()); markers.length = 0;
+  S.list.forEach((p, i) => {
+    const el = document.createElement('div'); el.className = 'dest';
+    el.style.background = i === S.list.length - 1 ? '#d1242f' : '#d29922'; el.textContent = i + 1; // last point (red) is the destination
+    el.onclick = e => { e.stopPropagation(); if (!S.nav) removePoint(i); };
+    markers.push(new maplibregl.Marker({ element: el }).setLngLat(p.ll).addTo(map));
+  });
 }
-function clearPt(i) {
-  S.pts[i] = null; syncMarkers(); S.active = 3; renderChips();
-  if (restPts().length) planRoute();
-  else { S.route = null; S.dest = null; setRouteLine([]); $('goBtn').disabled = $('simBtn').disabled = $('gmapBtn').disabled = true; $('info').textContent = T('hint'); }
+function clearRoute() { S.route = null; S.dest = null; setRouteLine([]); $('goBtn').disabled = $('simBtn').disabled = $('gmapBtn').disabled = true; }
+function removePoint(i) {
+  S.list.splice(i, 1); syncMarkers(); toast(T('removed'), 1800);
+  if (S.list.length) planRoute(); else { clearRoute(); $('info').textContent = T('hint'); }
 }
 async function planRoute() {
-  const rest = restPts(); if (!rest.length) return;
-  const startLL = S.pts[0] ? S.pts[0].ll : S.fix ? [S.fix.lng, S.fix.lat] : (S.sim && S.sim.pos) || null;
-  if (!startLL) { // no GPS and no start picked: drop any old route so nothing stale stays on screen
-    S.route = null; setRouteLine([]); $('goBtn').disabled = $('simBtn').disabled = $('gmapBtn').disabled = true;
-    $('info').textContent = T('needStart'); S.active = $('multiOn').checked ? 0 : 3; renderChips(); return;
-  }
-  const pts = [startLL, ...rest.map(p => p.ll)];
+  if (!S.list.length) return;
+  const gps = S.fix ? [S.fix.lng, S.fix.lat] : (S.sim && S.sim.pos) || null;
+  // with GPS the route starts at your position; without GPS the first point you picked is the start
+  const pts = gps ? [gps, ...S.list.map(p => p.ll)] : S.list.map(p => p.ll);
+  if (pts.length < 2) { clearRoute(); $('info').textContent = T('startSet'); return; }
   $('info').textContent = T('finding');
   try {
     const r = await getRoute(pts);
@@ -238,18 +233,43 @@ async function planRoute() {
     setRouteLine(r.coords);
     const b = r.coords.reduce((bb, c) => bb.extend(c), new maplibregl.LngLatBounds(r.coords[0], r.coords[0]));
     map.fitBounds(b, { padding: { top: 200, bottom: 200, left: 40, right: 40 }, pitch: 0, bearing: 0 });
-    $('info').textContent = `${(r.total / 1000).toFixed(1)} km · ${Math.round(r.duration / 60)} min · ${r.src}`;
+    $('info').textContent = `${(r.total / 1000).toFixed(1)} km · ${Math.round(r.duration / 60)} min · ${r.src}` + (S.list.length > 1 ? ` · ${S.list.length} ${T('points')}` : '');
     $('goBtn').disabled = false; $('simBtn').disabled = false; $('gmapBtn').disabled = false;
-    localStorage.setItem('lastRoute', JSON.stringify({ route: r, pts: S.pts, mode: S.mode }));
+    localStorage.setItem('lastRoute', JSON.stringify({ route: r, list: S.list, mode: S.mode }));
   } catch (e) { console.error(e); $('info').textContent = 'Route failed: ' + e.message; toast(T('routeFail')); }
 }
-function planTo(dest) { S.pts[3] = { ll: dest, name: '' }; syncMarkers(); renderChips(); return planRoute(); } // kept for simple "go to this point" calls
-function setDest(pt, label) {
-  const i = S.active; S.pts[i] = { ll: pt, name: label || '' };
-  S.active = 3; syncMarkers(); renderChips();
-  if (restPts().length) { $('info').textContent = (label || '') + ' ' + T('selected'); planRoute(); }
-  else $('info').textContent = T('startSet'); // only the start is set so far
+function setDest(pt, label) { // tap on the map / pick a search result: this becomes the only point (the destination)
+  S.list = [{ ll: pt, name: label || '' }]; syncMarkers();
+  $('info').textContent = (label || '') + ' ' + T('selected'); planRoute();
 }
+function addPoint(pt, label) { // long press: add one more point after the others
+  if (S.nav) return;
+  if (S.list.length >= MAXP) { toast(T('maxPts'), 3500); return; }
+  S.list.push({ ll: pt, name: label || '' }); syncMarkers();
+  toast(T('added') + ' ' + S.list.length, 1800); planRoute();
+}
+
+/* long press (finger hold or mouse hold; right-click on desktop) on the map adds a point */
+let lp = null;
+function lpCancel() { if (lp) { clearTimeout(lp.t); lp = null; } }
+function lpStart(e) {
+  if (S.nav) return;
+  const oe = e.originalEvent || {};
+  if ((oe.touches && oe.touches.length > 1) || oe.button > 0) return;
+  lpCancel();
+  const ll = e.lngLat, start = e.point;
+  lp = { start, t: setTimeout(() => { lp = null; S.lpFired = Date.now(); if (navigator.vibrate) navigator.vibrate(35); addPoint([ll.lng, ll.lat], T('pin')); }, 600) };
+}
+function lpMove(e) { if (lp && Math.hypot(e.point.x - lp.start.x, e.point.y - lp.start.y) > 8) lpCancel(); }
+map.on('touchstart', lpStart); map.on('mousedown', lpStart);
+map.on('touchmove', lpMove); map.on('mousemove', lpMove);
+['touchend', 'touchcancel', 'mouseup'].forEach(ev => map.on(ev, lpCancel));
+// the user's own drag / pinch / tilt cancels a long press; the map's automatic zoom-to-route (no originalEvent) must not
+['dragstart', 'zoomstart', 'pitchstart', 'rotatestart'].forEach(ev => map.on(ev, e => { if (e && e.originalEvent) lpCancel(); }));
+map.on('contextmenu', e => { // Android Chrome may fire this on a long press; desktop right-click too
+  e.preventDefault && e.preventDefault(); if (S.nav || (S.lpFired && Date.now() - S.lpFired < 1000)) return;
+  lpCancel(); S.lpFired = Date.now(); addPoint([e.lngLat.lng, e.lngLat.lat], T('pin'));
+});
 
 /* ---------- search (Photon) ---------- */
 let qTimer;
@@ -273,9 +293,9 @@ $('q').addEventListener('input', () => {
 });
 
 /* ---------- options ---------- */
-$('modeBtn').onclick = () => { S.mode = S.mode === 'car' ? 'moto' : 'car'; applyLang(); if (restPts().length && !S.nav) planRoute(); };
+$('modeBtn').onclick = () => { S.mode = S.mode === 'car' ? 'moto' : 'car'; applyLang(); if (S.list.length && !S.nav) planRoute(); };
 $('langBtn').onclick = () => { S.lang = S.lang === 'en' ? 'th' : 'en'; localStorage.setItem('lang', S.lang); applyLang(); };
-['noToll', 'noHw'].forEach(id => $(id).onchange = () => { if (restPts().length && !S.nav) planRoute(); });
+['noToll', 'noHw'].forEach(id => $(id).onchange = () => { if (S.list.length && !S.nav) planRoute(); });
 
 /* ---------- voice ---------- */
 function say(text) {
@@ -528,10 +548,12 @@ $('offRouteBtn').onclick = () => { if (S.sim) { S.sim.off = true; toast(T('drift
 
 /* ---------- live traffic: hand off to Google Maps (plain link, no key, no account) ---------- */
 $('gmapBtn').onclick = () => {
-  const rest = restPts().map(p => p.ll); if (!rest.length) return;
+  if (!S.list.length) return;
   const mode = S.mode === 'moto' ? 'two-wheeler' : 'driving';
-  const st = S.pts[0] ? S.pts[0].ll : S.fix ? [S.fix.lng, S.fix.lat] : null, dest = rest.pop();
-  const org = st ? `&origin=${st[1]},${st[0]}` : '', wp = rest.length ? '&waypoints=' + rest.map(p => p[1] + ',' + p[0]).join('%7C') : '';
+  const all = S.list.map(p => p.ll), gps = S.fix ? [S.fix.lng, S.fix.lat] : null;
+  const st = gps || (all.length > 1 ? all.shift() : null), dest = all.pop();
+  if (!dest) return;
+  const org = st ? `&origin=${st[1]},${st[0]}` : '', wp = all.length ? '&waypoints=' + all.map(p => p[1] + ',' + p[0]).join('%7C') : '';
   window.open(`https://www.google.com/maps/dir/?api=1${org}&destination=${dest[1]},${dest[0]}${wp}&travelmode=${mode}`, '_blank', 'noopener');
 };
 
@@ -539,10 +561,10 @@ $('gmapBtn').onclick = () => {
 $('lastBtn').onclick = () => {
   const j = localStorage.getItem('lastRoute'); if (!j) { toast(T('noSaved')); return; }
   const o = JSON.parse(j); S.route = o.route; S.mode = o.mode; applyLang();
-  S.pts = o.pts || [null, null, null, o.dest ? { ll: o.dest, name: '' } : null]; S.active = 3;
-  S.dest = (restPts().slice(-1)[0] || {}).ll || null;
-  if (S.pts[0] || S.pts[1] || S.pts[2]) { $('multiOn').checked = true; applyMulti(true); } // a saved route with a start/stops needs the chips visible
-  setRouteLine(o.route.coords); syncMarkers(); renderChips();
+  S.list = o.list || (o.pts || []).filter(Boolean) || []; // older saves used a 4-slot array
+  if (!S.list.length && o.dest) S.list = [{ ll: o.dest, name: '' }];
+  S.dest = S.list.length ? S.list[S.list.length - 1].ll : null;
+  setRouteLine(o.route.coords); syncMarkers();
   const b = o.route.coords.reduce((bb, c) => bb.extend(c), new maplibregl.LngLatBounds(o.route.coords[0], o.route.coords[0]));
   map.fitBounds(b, { padding: { top: 200, bottom: 200, left: 40, right: 40 } });
   $('goBtn').disabled = $('simBtn').disabled = $('gmapBtn').disabled = false;
@@ -604,18 +626,6 @@ $('fsBtn').onclick = () => {
   try { const p = req.call(el); if (p && p.catch) p.catch(() => toast(T('fsHint'), 8000)); } catch (e) { toast(T('fsHint'), 8000); }
 };
 
-/* ---------- Start point + stops (A-D) are an option: hidden unless switched on in the options ---------- */
-function applyMulti(keepPts) {
-  const on = $('multiOn').checked;
-  $('pts').hidden = !on; localStorage.setItem('multi', on ? '1' : '0');
-  if (!on && !keepPts && (S.pts[0] || S.pts[1] || S.pts[2])) { // switching off: drop A, B, C and keep only the destination, routed from GPS
-    S.pts[0] = S.pts[1] = S.pts[2] = null; S.active = 3; syncMarkers(); renderChips();
-    if (restPts().length && !S.nav) planRoute();
-  }
-}
-$('multiOn').onchange = () => applyMulti(false);
-$('multiOn').checked = localStorage.getItem('multi') === '1'; applyMulti(true);
-
 /* ---------- options row: hide / show (remembered) ---------- */
 function setOpts(show) { $('opts').hidden = !show; $('optsBtn').textContent = show ? '▲' : '⚙'; localStorage.setItem('opts', show ? '1' : '0'); }
 $('optsBtn').onclick = () => setOpts($('opts').hidden);
@@ -631,7 +641,7 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadSW && !S.nav && !S._reloaded) { S._reloaded = true; location.reload(); } });
 }
 if (navigator.geolocation) navigator.geolocation.getCurrentPosition(p => {
-  S.fix = { lng: p.coords.longitude, lat: p.coords.latitude }; renderChips();
+  S.fix = { lng: p.coords.longitude, lat: p.coords.latitude };
   // only jump to GPS if inside Thailand; otherwise stay on Bangkok
   if (p.coords.latitude > 5.5 && p.coords.latitude < 20.5 && p.coords.longitude > 97.3 && p.coords.longitude < 105.7) map.jumpTo({ center: [p.coords.longitude, p.coords.latitude], zoom: 14 });
 }, () => { }, { timeout: 8000 });

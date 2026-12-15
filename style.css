@@ -54,11 +54,6 @@ button:disabled{background:#3a4559;color:#8b95a7}
 #offBtns{display:flex;gap:6px}
 #toast{position:absolute;left:50%;transform:translateX(-50%);bottom:130px;background:#000d;padding:8px 14px;border-radius:20px;z-index:10;font-size:14px;max-width:90%}
 .dest{width:26px;height:26px;border-radius:50%;background:#d1242f;border:3px solid #fff;color:#fff;font:700 13px/20px system-ui,sans-serif;text-align:center;box-shadow:0 2px 6px #0007}
-#pts{display:flex;gap:4px;margin-top:6px}
-.chip{flex:1;min-width:0;display:flex;align-items:center;gap:4px;padding:5px 6px;font-size:12px;background:#0b1220cc;border:2px solid transparent;border-radius:10px;white-space:nowrap;overflow:hidden}
-.chip.on{border-color:#fff}
-.chip i{flex:none;width:18px;height:18px;border-radius:50%;font-style:normal;text-align:center;line-height:18px;font-size:11px;font-weight:700}
-.chip span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left}
-.chip:not(.set) span{opacity:.65}
-.chip u{text-decoration:none;opacity:.85;padding:0 2px}
+.dest{cursor:pointer}
+#map{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .car{width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:30px solid #1f6feb;filter:drop-shadow(0 0 3px #fff)}
