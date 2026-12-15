@@ -316,7 +316,7 @@ function onFix(fix, dur) {
 /* Camera views: road = low chase camera behind the car (like looking down the road), wide = higher and further out, top = flat overhead.
    3D buildings stay on in all of them (the map style extrudes buildings from zoom 14). */
 const VIEWS = {
-  road: { p: 74, z: [18.9, 18.5, 18.1], pad: 0.52 },
+  road: { p: 70, z: [18.9, 18.5, 18.1], pad: 0.5 },
   wide: { p: 55, z: [17.6, 16.9, 16.0], pad: 0.34 },
   top:  { p: 0,  z: [17.3, 16.6, 15.8], pad: 0.20 }
 };
@@ -513,7 +513,12 @@ $('offStart').onclick = async () => {
 /* ---------- boot ---------- */
 S.lang = localStorage.getItem('lang') || (/^th/i.test(navigator.language || '') ? 'th' : 'en');
 applyLang();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
+if ('serviceWorker' in navigator) {
+  const hadSW = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').catch(() => { });
+  // when a newer version takes over, reload once so you are never stuck on an old copy (not while navigating)
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadSW && !S.nav && !S._reloaded) { S._reloaded = true; location.reload(); } });
+}
 if (navigator.geolocation) navigator.geolocation.getCurrentPosition(p => {
   S.fix = { lng: p.coords.longitude, lat: p.coords.latitude };
   // only jump to GPS if inside Thailand; otherwise stay on Bangkok

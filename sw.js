@@ -1,5 +1,5 @@
 // Service worker: app shell + map tile cache (works offline once visited/downloaded)
-const SHELL = 'shell-v9';
+const SHELL = 'shell-v10';
 const TILES = 'tiles-v1';
 const SHELL_FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json', 'lib/maplibre-gl.js', 'lib/maplibre-gl.css'];
 
@@ -39,12 +39,16 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  if (url.origin === location.origin) { // app shell: cache-first, refresh in background
+  if (url.origin === location.origin) { // app shell: network-first (always the newest version when online), cache when offline
     e.respondWith((async () => {
       const cache = await caches.open(SHELL);
-      const hit = await cache.match(req, { ignoreSearch: true });
-      const net = fetch(req).then(r => { if (r.ok) cache.put(req, r.clone()); return r; }).catch(() => null);
-      return hit || (await net) || Response.error();
+      try {
+        const r = await fetch(req, { cache: 'no-cache' });
+        if (r.ok) cache.put(req, r.clone());
+        return r;
+      } catch (err) {
+        return (await cache.match(req, { ignoreSearch: true })) || Response.error();
+      }
     })());
   }
 });
