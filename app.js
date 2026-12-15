@@ -361,7 +361,7 @@ function updateBanner(along) {
     if (dist < 70 && !S.spoken[i + 'b']) { S.spoken[i + 'b'] = 1; say(speakPhrase(st, 0)); }
   } else if (st.dir === 'arrive' && dist < 40 && !S.spoken.arr) { S.spoken.arr = 1; say(stepText(st)); }
   // junction inset
-  const needInset = (!st.minor && st.dir !== 'arrive') && dist < 220;
+  const needInset = (!st.minor && st.dir !== 'arrive') && dist < 300;
   if (needInset) showInset(i, st, dist); else if (!$('inset').hidden) $('inset').hidden = true;
   if (st.dir === 'arrive' && dist < 15 && !S.arrived) { S.arrived = true; toast(stepText(st), 6000); }
 }
@@ -382,23 +382,38 @@ function ensureInset() {
     inset.addLayer({ id: 'r', type: 'line', source: 'r', paint: { 'line-color': '#7aa7f5', 'line-width': 6, 'line-opacity': .55 } });
     inset.addLayer({ id: 'seg-case', type: 'line', source: 'seg', paint: { 'line-color': '#fff', 'line-width': 12 } });
     inset.addLayer({ id: 'seg', type: 'line', source: 'seg', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#1f6feb', 'line-width': 8 } });
+    const el = document.createElement('div'); el.className = 'icar';
+    inset._car = new maplibregl.Marker({ element: el, rotationAlignment: 'map', pitchAlignment: 'map' }).setLngLat(BANGKOK).addTo(inset);
     inset._ready = true; if (inset._pending) inset._pending();
   });
   return inset;
 }
+// tap the inset to enlarge it (more map), tap again to shrink
+$('inset').onclick = () => {
+  const el = $('inset'); el.classList.toggle('big'); $('insetHint').textContent = el.classList.contains('big') ? '⤡' : '⤢';
+  setTimeout(() => { if (inset) { inset.resize(); S.insetStep = -1; if (S.lastSnap) updateBanner(S.lastSnap.along); } }, 280);
+};
 function showInset(i, st, dist) {
   $('inset').hidden = false;
-  const m = ensureInset();
+  const m = ensureInset(), big = $('inset').classList.contains('big');
   const go = () => {
     if (S.insetStep !== i) {
       S.insetStep = i; const R = S.route;
       m.getSource('r').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: R.coords } });
-      m.getSource('seg').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: slice(R, Math.max(0, st.at - 80), Math.min(R.total, st.at + 80)) } });
-      const a = pointAt(R, Math.max(0, st.at - 30)).pt;
-      m.jumpTo({ center: st.point, bearing: bearing(a, st.point), zoom: 17.3, pitch: 0 });
-      $('insetLabel').textContent = stepText(st);
+      // highlight a longer stretch of the route: 150 m before to 200 m after the turn
+      m.getSource('seg').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: slice(R, Math.max(0, st.at - 150), Math.min(R.total, st.at + 200)) } });
+      const a = pointAt(R, Math.max(0, st.at - 40)).pt;
       m.resize();
+      // wider area (zoom 16.4, 17 when enlarged-out) with the junction placed in the upper part so the road you are coming from is visible below it
+      m.jumpTo({ center: st.point, bearing: bearing(a, st.point), zoom: big ? 16.9 : 16.4, pitch: 0, padding: { top: 0, bottom: Math.round($('insetMap').clientHeight * 0.25), left: 0, right: 0 } });
     }
+    // live details: distance, instruction, what comes next, and the car position
+    $('insetDist').textContent = fmtDist(dist);
+    const nx = S.route.steps[i + 1];
+    $('insetLabel').innerHTML = '';
+    const b = document.createElement('div'); b.textContent = stepText(st); b.style.fontWeight = '600'; $('insetLabel').appendChild(b);
+    if (nx) { const t = document.createElement('div'); t.style.opacity = '.8'; t.textContent = T('then') + stepText(nx) + ' (' + fmtDist(nx.at - st.at) + ')'; $('insetLabel').appendChild(t); }
+    if (m._car && S.lastSnap) { m._car.setLngLat(S.lastSnap.pos); m._car.setRotation((S.lastSnap.hdg || 0) - m.getBearing()); }
   };
   if (m._ready) go(); else m._pending = go;
 }

@@ -18,10 +18,13 @@ button:disabled{background:#3a4559;color:#8b95a7}
 #bDist{font-size:30px;font-weight:700;line-height:1}
 #bInstr{font-size:17px;margin-top:2px}
 #bThen{font-size:13px;opacity:.8;margin-top:2px}
-#inset{position:absolute;right:8px;top:calc(env(safe-area-inset-top,0) + 215px);width:150px;height:150px;border:3px solid #fff;border-radius:14px;overflow:hidden;z-index:6;box-shadow:0 4px 16px #0009}
+#inset{position:absolute;right:8px;top:calc(env(safe-area-inset-top,0) + 232px);width:min(48vw,230px);height:min(42vh,360px);border:3px solid #fff;border-radius:14px;overflow:hidden;z-index:6;box-shadow:0 4px 16px #0009;transition:width .25s,height .25s}
+#inset.big{left:8px;width:auto;height:min(60vh,560px)}
 #insetMap{position:absolute;inset:0}
-#insetCar{position:absolute;left:50%;top:50%;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:18px solid #1f6feb;transform:translate(-50%,-50%);filter:drop-shadow(0 0 2px #fff)}
-#insetLabel{position:absolute;left:0;right:0;bottom:0;background:#000a;font-size:11px;padding:2px 6px;text-align:center}
+#insetDist{position:absolute;left:0;right:0;top:0;background:#0f5132e6;font-size:22px;font-weight:700;padding:3px 8px;z-index:2}
+#insetLabel{position:absolute;left:0;right:0;bottom:0;background:#000b;font-size:13px;line-height:1.25;padding:5px 8px;z-index:2}
+#insetHint{position:absolute;right:6px;top:34px;z-index:2;background:#000a;border-radius:6px;padding:0 6px;font-size:16px}
+.icar{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:21px solid #1f6feb;filter:drop-shadow(0 0 3px #fff)}
 #bottom{position:absolute;left:0;right:0;bottom:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0));background:linear-gradient(transparent,#0b1220e6 30%);z-index:5}
 #info{font-size:15px;margin-bottom:8px;text-align:center}
 #btns,#simBar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:4px}
